@@ -2,7 +2,8 @@
 
 基于 **Hugo + Stack 主题** 的个人博客，使用 **GitHub Actions** 自动构建并发布到 **GitHub Pages**。
 
-部署后访问：<https://Vulpisfoglia.github.io/>
+仓库：<https://github.com/lch134/Vulpisfoglia.github.io>  
+部署后访问：<https://lch134.github.io/Vulpisfoglia.github.io/>（项目站地址带仓库名，想换成 <https://lch134.github.io/> 见下文「改成用户站」）
 
 - 文章用 Markdown 写，支持分类、标签、归档、搜索、深色模式
 - 评论：Giscus（基于 GitHub Discussions，**默认关闭**，填好 ID 后一键开启）
@@ -53,31 +54,43 @@ sass --version # 应显示 1.108.2
 在 `blog/` 目录下启动：
 
 ```bash
-hugo server -D
+hugo server -D --baseURL http://localhost:1313/
 ```
 
 打开 <http://localhost:1313/>。`-D` 表示连草稿一起显示，改文件会自动刷新。
 
+> 加 `--baseURL` 是为了让本地预览从根路径提供（不加的话会按 `config.toml` 的项目站地址在 `http://localhost:1313/Vulpisfoglia.github.io/` 预览，也能用）。
 > 只构建不预览：`hugo --gc --minify`，产物在 `public/`（已被 `.gitignore` 忽略）。
 > 换电脑/换环境构建失败时，先跑 `hugo env` 确认 Dart Sass 已被识别。
 
 ## 首次推送到 GitHub Pages
 
-1. 在 GitHub 新建仓库 **`Vulpisfoglia.github.io`**（Public；不要勾选 README / .gitignore / license，避免和本地冲突）；
-2. 本地仓库已经初始化并提交过，只需添加远程并推送：
+仓库已经建好：<https://github.com/lch134/Vulpisfoglia.github.io>（Public，空仓库）。
+
+> **关于地址**：仓库名 `Vulpisfoglia.github.io` 和 GitHub 用户名 `lch134` 不一致，所以它是**项目站**，地址是 `https://lch134.github.io/Vulpisfoglia.github.io/`。如果想用更短的 `https://lch134.github.io/`，看下面的「改成用户站」。
+
+1. 本地仓库已初始化并提交，`origin` 已指向 `https://github.com/lch134/Vulpisfoglia.github.io.git`，直接推：
 
 ```bash
-git remote add origin https://github.com/Vulpisfoglia/Vulpisfoglia.github.io.git
 git push -u origin main
 ```
 
-3. 打开仓库 **Settings → Pages → Build and deployment**，把 **Source** 设为 **GitHub Actions**；
-4. 打开 **Actions** 标签页查看 `Deploy Hugo site to GitHub Pages` 工作流，等它变绿；
-5. 访问 <https://Vulpisfoglia.github.io/>。
+2. 打开仓库 **Settings → Pages → Build and deployment**，把 **Source** 设为 **GitHub Actions**；
+3. 打开 **Actions** 标签页查看 `Deploy Hugo site to GitHub Pages` 工作流，等它变绿；
+4. 访问 <https://lch134.github.io/Vulpisfoglia.github.io/>。
 
 之后每次 push 到 `main` 都会自动重新构建部署。也可以手动触发：Actions → 对应工作流 → Run workflow。
 
-> 仓库名不是 `Vulpisfoglia.github.io` 也能用（会变成 `https://用户名.github.io/仓库名/`），工作流里的 `configure-pages` 会自动给出正确的 baseURL；但 `config/_default/config.toml` 里的 `baseURL` 建议同步改掉，本地预览和 RSS 才准确。
+> 工作流里的 `configure-pages` 会自动给出真实的 baseURL，所以即使 `config/_default/config.toml` 里的 `baseURL` 没改，部署也能正常访问；但要保证本地预览、RSS 等地址准确，`baseURL` 应与最终地址一致。
+
+### 改成用户站（可选，地址更短）
+
+1. 仓库 **Settings → Rename**，把仓库改名为 `lch134.github.io`（GitHub 会自动重定向旧地址）；
+2. 本地更新远程地址：`git remote set-url origin https://github.com/lch134/lch134.github.io.git`；
+3. 改两处：`config/_default/config.toml` 的 `baseURL` → `https://lch134.github.io/`，`config/_default/menu.toml` 里 RSS 的 `url` → `https://lch134.github.io/index.xml`；
+4. commit 并 push，然后确认 Settings → Pages 的 Source 仍是 GitHub Actions。
+
+站内文章链接用的是 `relref`（见下文「写文章」），仓库改名后不需要逐篇修改。
 
 ## 写文章
 
@@ -112,6 +125,7 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 - **单篇开关**：`math: true` 开数学公式（全站默认已开）；`comments: false` 关评论；`license: false` 关文章底部的协议声明。
 - **草稿**：`draft: true` 时线上不发布；本地 `hugo server -D` 能看到。
 - **分类**：想加新分类，在 `content/categories/<分类名>/_index.md` 建一个文件，并把 `categories` 改成同名即可（颜色写在 `style` 里）。
+- **站内链接**：这是项目站（地址带 `/Vulpisfoglia.github.io/` 前缀），正文里不要手写 `/about/` 这种从根开始的路径，改用 `[关于]({{< relref "/page/about" >}})`；归档写 `/page/archives`、搜索写 `/page/search`、分类写 `/categories`。这样以后仓库改名或绑定自定义域名链接也不会断。
 
 ## 要改配置去哪里
 
@@ -136,9 +150,9 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 
 1. 确认仓库为 **Public**；
 2. 仓库 **Settings → General → Features** 勾选 **Discussions**；
-3. 安装 Giscus App：打开 <https://github.com/apps/giscus> → Install → 选择 `Vulpisfoglia.github.io` 仓库；
+3. 安装 Giscus App：打开 <https://github.com/apps/giscus> → Install → 选择 `lch134/Vulpisfoglia.github.io` 仓库；
 4. 在 Discussions 里新建一个分类，例如 **`Comments`**，类型选 **Open（开放讨论）**（用默认的 `Announcements` 也常能工作，但 Open 最省心）；
-5. 打开 <https://giscus.app/zh-CN>，在「仓库」里填 `Vulpisfoglia/Vulpisfoglia.github.io`，分类选 **Comments**，映射选 **pathname**；页面下方会生成一段配置，记下其中两个值：
+5. 打开 <https://giscus.app/zh-CN>，在「仓库」里填 `lch134/Vulpisfoglia.github.io`，分类选 **Comments**，映射选 **pathname**；页面下方会生成一段配置，记下其中两个值：
    - `data-repo-id` → 填到 `repoID`
    - `data-category-id` → 填到 `categoryID`
 6. 修改 `config/_default/params.toml`：
@@ -149,7 +163,7 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
     provider = "giscus"
 
     [comments.giscus]
-        repo       = "Vulpisfoglia/Vulpisfoglia.github.io"
+        repo       = "lch134/Vulpisfoglia.github.io"
         repoID     = "上面拿到的 repo id"
         category   = "Comments"
         categoryID = "上面拿到的 category id"
@@ -159,7 +173,7 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 7. 提交后生效。首次有人评论时，Giscus 会自动在 Discussions 里创建对应讨论。
 
 > 如果 `giscus.app` 打不开，可以用 GitHub 的 GraphQL API 拿 ID：创建一个带 `discussions:read` 权限的 fine-grained token，然后请求
-> `https://api.github.com/graphql`，查询 `repository(owner:"Vulpisfoglia", name:"Vulpisfoglia.github.io") { id discussionCategories(first:20) { nodes { id name } } }`，`repository.id` 就是 repoID。
+> `https://api.github.com/graphql`，查询 `repository(owner:"lch134", name:"Vulpisfoglia.github.io") { id discussionCategories(first:20) { nodes { id name } } }`，`repository.id` 就是 repoID。
 
 ## 访问统计
 
@@ -199,7 +213,7 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 ## 自定义域名（以后想做再看）
 
 1. 在仓库 **Settings → Pages → Custom domain** 填你的域名，按提示在 DNS 服务商配置：
-   - 子域名（如 `blog.example.com`）：加一条 **CNAME** 记录指向 `Vulpisfoglia.github.io`；
+   - 子域名（如 `blog.example.com`）：加一条 **CNAME** 记录指向 `lch134.github.io`；
    - 根域名（如 `example.com`）：加 **A** 记录指向 GitHub Pages 的 IP（`185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`），或使用支持 CNAME 展平的 DNS；
 2. 保存后回到 Pages 设置勾选 **Enforce HTTPS**；
 3. 把 `config/_default/config.toml` 的 `baseURL` 改成 `https://你的域名/`。

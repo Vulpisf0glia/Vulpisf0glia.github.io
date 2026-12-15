@@ -9,16 +9,17 @@
 [[social]]
     identifier = "github"
     name       = "GitHub"
-    url        = "https://github.com/Vulpisfoglia"
+    url        = "https://github.com/lch134"
 
     [social.params]
         icon   = "brand-github"
         newtab = true
 
+# 注意：项目站地址带仓库名，这里的 RSS 用完整地址；换成自定义域名后记得同步改。
 [[social]]
     identifier = "rss"
     name       = "RSS 订阅"
-    url        = "/index.xml"
+    url        = "https://lch134.github.io/Vulpisfoglia.github.io/index.xml"
 
     [social.params]
         icon   = "rss"

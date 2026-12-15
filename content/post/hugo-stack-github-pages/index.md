@@ -84,19 +84,18 @@ draft: false         # 草稿写 true，本地 -D 可见，但不会被发布
 
 ## 发布到 GitHub Pages
 
-1. 在 GitHub 新建仓库 **`Vulpisfoglia.github.io`**（Public，初始化时不要勾选 README / .gitignore / license）；
-2. 在本地把仓库推上去：
+1. 仓库：<https://github.com/lch134/Vulpisfoglia.github.io>（Public）；
+2. 本地已经配好 `origin`，直接推上去：
 
 ```bash
-git remote add origin https://github.com/Vulpisfoglia/Vulpisfoglia.github.io.git
 git push -u origin main
 ```
 
 3. 打开仓库 **Settings → Pages → Build and deployment**，Source 选择 **GitHub Actions**；
-4. 之后每次 push 到 `main` 分支，Actions 会自动构建部署，完成后访问 <https://Vulpisfoglia.github.io/> 。
+4. 之后每次 push 到 `main` 分支，Actions 会自动构建部署，完成后访问 <https://lch134.github.io/Vulpisfoglia.github.io/> 。
 
 > [!NOTE]
-> 仓库名必须是 `用户名.github.io`（也就是 `Vulpisfoglia.github.io`）才会占用根域名。如果换成别的仓库名也能部署，只是访问地址会多一层路径。
+> 仓库名 `Vulpisfoglia.github.io` 和 GitHub 用户名 `lch134` 不一致，所以它属于**项目站**，地址会带一层仓库名：`https://lch134.github.io/Vulpisfoglia.github.io/`。如果以后把仓库改名为 `lch134.github.io`，地址会变成 `https://lch134.github.io/`，届时同步改一下 `config/_default/config.toml` 的 `baseURL` 和 RSS 链接即可（部署时工作流会自动读取真实地址，不改也能部署，只是本地预览和 RSS 地址不准）。
 
 ## 要改配置去哪里
 

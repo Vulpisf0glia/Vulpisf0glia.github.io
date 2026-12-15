@@ -1,0 +1,5 @@
+# 各内容分区的链接格式
+# 文章：/p/<slug>/
+# 页面：/<slug>/
+post = "/p/:slug/"
+page = "/:slug/"

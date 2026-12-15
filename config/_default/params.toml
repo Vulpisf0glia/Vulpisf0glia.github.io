@@ -1,0 +1,86 @@
+# ===== 页面与文章 =====
+# 这些分区（section）的文章会出现在首页和归档页
+mainSections   = ["post"]
+rssFullContent = true
+favicon        = "img/favicon.png"
+
+[footer]
+    since      = 2026
+    customText = ""
+
+[dateFormat]
+    published   = ":date_long"
+    lastUpdated = ":date_long"
+
+# ===== 左侧栏 =====
+[sidebar]
+    emoji    = "🚀"
+    subtitle = "记录技术、项目与生活"
+    avatar   = "img/avatar.png"
+
+# ===== 文章 =====
+[article]
+    headingAnchor = true   # 标题锚点，方便分享小节链接
+    math          = true   # 全站启用 KaTeX 数学公式（单篇文章可用 front matter 的 math 覆盖）
+    toc           = true   # 文章目录
+    readingTime   = true   # 预计阅读时间
+
+    [article.list]
+        showTags = true    # 首页文章列表显示标签
+
+    [article.license]
+        enabled = true
+        default = "本文采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可协议"
+
+# ===== 首页右侧栏小组件 =====
+[widgets]
+    homepage = [
+        { type = "search" },
+        { type = "categories", params = { limit = 10 } },
+        { type = "tag-cloud", params = { limit = 12 } },
+    ]
+    page = [{ type = "toc" }]
+
+# ===== 配色与深色模式 =====
+[colorScheme]
+    toggle  = true
+    default = "auto"   # auto 跟随系统；可改为 light 或 dark
+
+[opengraph.twitter]
+    site = ""
+    card = "summary_large_image"
+
+# ===== 评论（Giscus）=====
+# 首次使用请按 README「评论系统」一节填好 repoID 和 categoryID，
+# 然后把 enabled 改为 true。
+[comments]
+    enabled  = false
+    provider = "giscus"
+
+    [comments.giscus]
+        repo             = "Vulpisfoglia/Vulpisfoglia.github.io"
+        repoID           = ""
+        category         = "Announcements"
+        categoryID       = ""
+        mapping          = "pathname"
+        lightTheme       = "light"
+        darkTheme        = "dark_dimmed"
+        reactionsEnabled = 1
+        emitMetadata     = 0
+        inputPosition    = "top"
+        lang             = "zh-CN"
+        strict           = 0
+        loading          = "lazy"
+
+# ===== 访问统计（默认关闭）=====
+# provider 可选: "cloudflare" | "umami" | "google"
+# 只填对应那一组，其余留空即可；详细步骤见 README「访问统计」一节。
+[analytics]
+    provider = ""
+    # Cloudflare Web Analytics：控制台 → Analytics & Logs → Web Analytics 获取 token
+    cloudflareToken = ""
+    # Umami：脚本地址 + 站点 ID
+    umamiScript    = ""
+    umamiWebsiteId = ""
+    # Google Analytics 4：衡量 ID，形如 G-XXXXXXXXXX
+    googleId = ""

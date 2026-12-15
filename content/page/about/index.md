@@ -12,17 +12,15 @@ license: false
 readingTime: false
 ---
 
-你好，我是 **Vulpisfoglia**。👋
+你好，我是暨南大学大三学生 **李晨昊**。👋
 
 这里是「Vulpisfoglia 的博客」——记录技术、项目与生活的地方。
 
 ## 关于我
 
-- 专业 / 方向：__（在这里写你的身份，比如计算机相关专业、机器人队成员）__
-- 感兴趣的方向：__（比如嵌入式、Web 开发、算法、机器人）__
-- 正在做的事：__（写 1～2 行）__
-
-> 上面几行是占位符，编辑 `content/page/about/index.md` 换成你自己的介绍即可。
+- 专业 / 方向；工程力学，暨南大学南帆机甲大师战队队长
+- 感兴趣的方向：嵌入式、、算法、机器人
+- 正在做的事：带队参加robomaster1v1机甲大师赛
 
 ## 这里会写什么
 
@@ -39,4 +37,4 @@ readingTime: false
 ## 联系方式
 
 - GitHub：[@Vulpisf0glia](https://github.com/Vulpisf0glia)
-- 邮箱：__（可选，不想公开就删掉这行）__
+- 邮箱: [暨南大学李晨昊](lichenhao@stu2024.jnu.edu.cn)

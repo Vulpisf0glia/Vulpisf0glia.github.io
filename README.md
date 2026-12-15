@@ -140,7 +140,7 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 | 社交链接 / RSS | `config/_default/menu.toml` |
 | 顶部菜单项、顺序、图标 | 各页面 front matter 的 `menu.main`（`_index.md`、`page/*/index.md`） |
 | 颜色、字体等自定义样式 | `assets/scss/custom.scss` |
-| 头像 / favicon | 替换 `assets/img/avatar.png`、`assets/img/favicon.png` |
+| 头像 / favicon | 替换 `assets/img/avatar.jpg`（建议 240×240 的 JPG，几十 KB 即可）、`assets/img/favicon.png`（建议 96×96 PNG） |
 
 菜单图标可用：`home`、`archives`、`search`、`link`、`user`、`categories`、`tag`、`messages`、`rss` 等（对应 `themes/hugo-theme-stack/assets/icons/`）。
 

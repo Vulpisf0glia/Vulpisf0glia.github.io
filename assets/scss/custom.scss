@@ -5,12 +5,16 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   自托管字体（来自 @fontsource 的 IBM Plex，SIL Open Font License 1.1）
-   - 只打包拉丁字符子集：Sans 约 94 KB（含斜体）、Mono 约 60 KB
-   - 中文继续用系统黑体（苹方 / 微软雅黑 / Noto Sans CJK…），不额外下载中文字体
-   - 字体文件在 static/fonts/，许可证见 static/fonts/LICENSE-IBM-Plex.txt
+   自托管字体（全部来自 @fontsource，SIL Open Font License 1.1）
+   - 英文：IBM Plex Sans（可变 100–700，含斜体，约 94 KB）+ IBM Plex Mono（约 60 KB）
+   - 中文：Noto Sans SC 思源黑体（可变 100–900，101 个 unicode-range 分片，
+     浏览器只下载当前页面用到的分片，不会一次拉 4 MB）
+   - 字体文件在 static/fonts/，许可证见 static/fonts/LICENSE-*.txt
    - 不使用 Google Fonts，国内访问不会因外部字体阻塞
    ------------------------------------------------------------ */
+
+/* 中文：Noto Sans SC（自动生成的 @font-face 分片，见 _noto-sans-sc.scss） */
+@import "noto-sans-sc";
 
 @font-face {
     font-family: "IBM Plex Sans";
@@ -65,18 +69,18 @@
    ------------------------------------------------------------ */
 
 :root {
-    /* 中文与系统兜底字体（不下载中文字体，直接用系统黑体） */
-    --sys-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
-        "Droid Sans", "Helvetica Neue", sans-serif;
+    /* 中文：自托管 Noto Sans SC（思源黑体）；其后是系统字体兜底 */
+    --sys-font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+        "Source Han Sans SC", "Droid Sans", "Helvetica Neue", sans-serif;
 
     /* 英文 / 数字：IBM Plex Sans（标题与正文同族，靠字重区分层级） */
     --base-font-family: "IBM Plex Sans", var(--sys-font-family), sans-serif;
     --article-font-family: var(--base-font-family);
 
-    /* 代码与元信息：IBM Plex Mono */
+    /* 代码与元信息：IBM Plex Mono（代码里的中文注释回退到 Noto Sans SC） */
     --code-font-family: "IBM Plex Mono", "JetBrains Mono", "Cascadia Code", Menlo, Monaco,
-        Consolas, "Courier New", monospace;
+        Consolas, "Courier New", "Noto Sans SC", monospace;
 }
 
 /* ------------------------------------------------------------

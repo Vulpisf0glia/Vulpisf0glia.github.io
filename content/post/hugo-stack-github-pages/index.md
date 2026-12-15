@@ -84,7 +84,7 @@ draft: false         # 草稿写 true，本地 -D 可见，但不会被发布
 
 ## 发布到 GitHub Pages
 
-1. 仓库：<https://github.com/lch134/Vulpisfoglia.github.io>（Public）；
+1. 仓库：<https://github.com/Vulpisf0glia/Vulpisf0glia.github.io>（Public）。用户名是 `Vulpisf0glia`（f 后面是数字 0），仓库名与用户名一致，所以它是**用户站**；
 2. 本地已经配好 `origin`，直接推上去：
 
 ```bash
@@ -92,10 +92,10 @@ git push -u origin main
 ```
 
 3. 打开仓库 **Settings → Pages → Build and deployment**，Source 选择 **GitHub Actions**；
-4. 之后每次 push 到 `main` 分支，Actions 会自动构建部署，完成后访问 <https://lch134.github.io/Vulpisfoglia.github.io/> 。
+4. 之后每次 push 到 `main` 分支，Actions 会自动构建部署，完成后访问 <https://vulpisf0glia.github.io/> 。
 
 > [!NOTE]
-> 仓库名 `Vulpisfoglia.github.io` 和 GitHub 用户名 `lch134` 不一致，所以它属于**项目站**，地址会带一层仓库名：`https://lch134.github.io/Vulpisfoglia.github.io/`。如果以后把仓库改名为 `lch134.github.io`，地址会变成 `https://lch134.github.io/`，届时同步改一下 `config/_default/config.toml` 的 `baseURL` 和 RSS 链接即可（部署时工作流会自动读取真实地址，不改也能部署，只是本地预览和 RSS 地址不准）。
+> 仓库名与用户名一致时是**用户站**，地址是根域名 `https://vulpisf0glia.github.io/`；如果仓库叫别的名字（例如 `Vulpisfoglia.github.io`），就会变成项目站，地址多一层仓库名。部署时工作流会通过 `configure-pages` 自动读取真实地址，但 `config/_default/config.toml` 的 `baseURL` 建议同步改掉，本地预览和 RSS 才准确。
 
 ## 要改配置去哪里
 

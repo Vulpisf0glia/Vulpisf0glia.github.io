@@ -58,7 +58,7 @@ favicon        = "img/favicon.png"
     provider = "giscus"
 
     [comments.giscus]
-        repo             = "lch134/Vulpisfoglia.github.io"
+        repo             = "Vulpisf0glia/Vulpisf0glia.github.io"
         repoID           = ""
         category         = "Announcements"
         categoryID       = ""

@@ -38,5 +38,5 @@ readingTime: false
 
 ## 联系方式
 
-- GitHub：[@lch134](https://github.com/lch134)
+- GitHub：[@Vulpisf0glia](https://github.com/Vulpisf0glia)
 - 邮箱：__（可选，不想公开就删掉这行）__

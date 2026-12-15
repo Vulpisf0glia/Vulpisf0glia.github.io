@@ -25,7 +25,7 @@ links:
       website: https://pages.github.com
 ---
 
-这里是友链页。想交换友链？欢迎在 [GitHub](https://github.com/lch134) 上联系我。
+这里是友链页。想交换友链？欢迎在 [GitHub](https://github.com/Vulpisf0glia) 上联系我。
 
 > 上面是几个示例条目，直接编辑本页 front matter 里的 `links` 列表即可增删。
 > 每条支持 `title`、`description`、`website`，还可以加 `image`（本地图片放同目录，或直接写外链）。

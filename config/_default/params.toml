@@ -51,16 +51,16 @@ favicon        = "img/favicon.png"
     card = "summary_large_image"
 
 # ===== 评论（Giscus）=====
-# 首次使用请按 README「评论系统」一节填好 repoID 和 categoryID，
-# 然后把 enabled 改为 true。
+# repoID 已填好（仓库的 node ID）；还差 Discussions 分类的 categoryID。
+# 按 README「评论系统」一节拿到 categoryID 后填进来，再把 enabled 改为 true。
 [comments]
     enabled  = false
     provider = "giscus"
 
     [comments.giscus]
         repo             = "Vulpisf0glia/Vulpisf0glia.github.io"
-        repoID           = ""
-        category         = "Announcements"
+        repoID           = "R_kgDOWUXT9Q"
+        category         = "Comments"
         categoryID       = ""
         mapping          = "pathname"
         lightTheme       = "light"

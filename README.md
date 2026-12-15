@@ -146,15 +146,13 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 
 ## 评论系统（Giscus）
 
-默认是关闭的（`[comments] enabled = false`），因为没有仓库的 repoID 时评论区会显示空白。开启步骤：
+默认是关闭的（`[comments] enabled = false`）。`repoID`（仓库的 node ID）**已经填好**，只差 Discussions 分类的 `categoryID`。开启步骤：
 
 1. 确认仓库为 **Public**；
 2. 仓库 **Settings → General → Features** 勾选 **Discussions**；
 3. 安装 Giscus App：打开 <https://github.com/apps/giscus> → Install → 选择 `Vulpisf0glia/Vulpisf0glia.github.io` 仓库；
 4. 在 Discussions 里新建一个分类，例如 **`Comments`**，类型选 **Open（开放讨论）**（用默认的 `Announcements` 也常能工作，但 Open 最省心）；
-5. 打开 <https://giscus.app/zh-CN>，在「仓库」里填 `Vulpisf0glia/Vulpisf0glia.github.io`，分类选 **Comments**，映射选 **pathname**；页面下方会生成一段配置，记下其中两个值：
-   - `data-repo-id` → 填到 `repoID`
-   - `data-category-id` → 填到 `categoryID`
+5. 打开 <https://giscus.app/zh-CN>，在「仓库」里填 `Vulpisf0glia/Vulpisf0glia.github.io`，分类选 **Comments**，映射选 **pathname**；页面下方会生成一段配置，记下 `data-category-id` 即可（`data-repo-id` 已是 `R_kgDOWUXT9Q`，无需再改）；
 6. 修改 `config/_default/params.toml`：
 
 ```toml
@@ -164,7 +162,7 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 
     [comments.giscus]
         repo       = "Vulpisf0glia/Vulpisf0glia.github.io"
-        repoID     = "上面拿到的 repo id"
+        repoID     = "R_kgDOWUXT9Q"
         category   = "Comments"
         categoryID = "上面拿到的 category id"
         # 其余字段已调好，不用动

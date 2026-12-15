@@ -9,8 +9,9 @@ favicon        = "img/favicon.png"
     customText = ""
 
 [dateFormat]
-    published   = ":date_long"
-    lastUpdated = ":date_long"
+    # ISO 风格日期，配合 IBM Plex Mono 的「工程师风」；想恢复中文长日期可改回 ":date_long"
+    published   = "2006-01-02"
+    lastUpdated = "2006-01-02"
 
 # ===== 左侧栏 =====
 [sidebar]

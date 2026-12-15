@@ -1,5 +1,9 @@
-{{- /* 自定义 <head> 内容：访问统计。
-       由 config/_default/params.toml 的 [analytics] 驱动，默认关闭。
+{{- /* 预加载首屏字体：正文 IBM Plex Sans + 元信息/代码 IBM Plex Mono。
+       字体文件在 static/fonts/，由 assets/scss/custom.scss 的 @font-face 引用。 */ -}}
+<link rel="preload" href="{{ "fonts/ibm-plex-sans-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
+{{- /* 访问统计：由 config/_default/params.toml 的 [analytics] 驱动，默认关闭。
        只会加载 provider 对应的那一项，三项互斥。 */ -}}
 {{- with site.Params.analytics -}}
 {{- if and (eq .provider "cloudflare") .cloudflareToken }}

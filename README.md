@@ -31,9 +31,10 @@ blog/
 │   └── tags/              # 标签
 ├── assets/
 │   ├── img/               # 头像、favicon
-│   └── scss/custom.scss   # 自定义样式（中文字体栈）
+│   └── scss/custom.scss   # 自定义样式：IBM Plex 字体、字体变量、元信息样式
+├── static/fonts/          # 自托管的 IBM Plex woff2 字体与许可证（SIL OFL 1.1）
 ├── layouts/_partials/head/
-│   ├── custom.html        # 访问统计注入（按 params 开关）
+│   ├── custom.html        # 字体预加载 + 访问统计注入（按 params 开关）
 │   └── custom-font.html   # 移除了主题默认的 Google Fonts 加载（国内访问更快）
 ├── themes/hugo-theme-stack/   # 主题源码
 └── .github/workflows/deploy.yml  # 自动构建 + 部署
@@ -139,10 +140,30 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 | 访问统计 | `config/_default/params.toml` → `[analytics]` |
 | 社交链接 / RSS | `config/_default/menu.toml` |
 | 顶部菜单项、顺序、图标 | 各页面 front matter 的 `menu.main`（`_index.md`、`page/*/index.md`） |
-| 颜色、字体等自定义样式 | `assets/scss/custom.scss` |
+| 颜色、间距等自定义样式 | `assets/scss/custom.scss` |
+| 字体（IBM Plex） | `assets/scss/custom.scss` + `static/fonts/`，详见下文「字体」 |
 | 头像 / favicon | 替换 `assets/img/avatar.jpg`（建议 240×240 的 JPG，几十 KB 即可）、`assets/img/favicon.png`（建议 96×96 PNG） |
 
 菜单图标可用：`home`、`archives`、`search`、`link`、`user`、`categories`、`tag`、`messages`、`rss` 等（对应 `themes/hugo-theme-stack/assets/icons/`）。
+
+## 字体（IBM Plex 工程师风）
+
+站点字体全部**自托管**（不使用 Google Fonts，国内访问不会被卡住），来自 [IBM Plex](https://www.ibm.com/plex/)（SIL Open Font License 1.1）：
+
+- **英文 / 数字**：`IBM Plex Sans`（可变字体，字重 100–700，含斜体）——标题与正文同族，靠字重区分层级；
+- **代码与元信息**：`IBM Plex Mono`——代码块、行内代码，以及日期、阅读时长、标签、分类徽章、页面统计、年份、页脚；
+- **中文**：不下载中文字体，回退到系统黑体（苹方 / 微软雅黑 / Noto Sans CJK / 思源黑体等），避免几 MB 的字体拖慢首屏。
+
+相关文件：
+
+| 内容 | 位置 |
+| --- | --- |
+| 字体文件（仅拉丁字符子集，共约 160 KB） | `static/fonts/*.woff2`，许可证 `static/fonts/LICENSE-IBM-Plex.txt` |
+| `@font-face`、字体变量、元信息等宽规则 | `assets/scss/custom.scss` |
+| 首屏字体预加载（`rel="preload"`） | `layouts/_partials/head/custom.html` |
+| 日期格式（ISO 风格 `2026-12-15`） | `config/_default/params.toml` → `[dateFormat]` |
+
+想换字体：把新的 woff2 放进 `static/fonts/`，改 `custom.scss` 里的 `@font-face` 和 `--base-font-family` / `--code-font-family` 即可；想恢复中文长日期，把 `[dateFormat]` 改回 `":date_long"`。
 
 ## 评论系统（Giscus）
 

@@ -1,15 +1,96 @@
 /* ============================================================
-   自定义样式
+   自定义样式 —— IBM Plex「工程师风」
    本文件会通过 theme 的 style.scss 自动引入，追加在主题样式之后。
    想改配色、字体、间距，都在这里写即可。
    ============================================================ */
 
+/* ------------------------------------------------------------
+   自托管字体（来自 @fontsource 的 IBM Plex，SIL Open Font License 1.1）
+   - 只打包拉丁字符子集：Sans 约 94 KB（含斜体）、Mono 约 60 KB
+   - 中文继续用系统黑体（苹方 / 微软雅黑 / Noto Sans CJK…），不额外下载中文字体
+   - 字体文件在 static/fonts/，许可证见 static/fonts/LICENSE-IBM-Plex.txt
+   - 不使用 Google Fonts，国内访问不会因外部字体阻塞
+   ------------------------------------------------------------ */
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    font-style: italic;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-sans-latin-wght-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-mono-latin-400-italic.woff2") format("woff2");
+}
+
+/* ------------------------------------------------------------
+   字体变量
+   ------------------------------------------------------------ */
+
 :root {
-    /* 中文字体优先使用系统字体，避免生硬的默认回退 */
+    /* 中文与系统兜底字体（不下载中文字体，直接用系统黑体） */
     --sys-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
         "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
         "Droid Sans", "Helvetica Neue", sans-serif;
-    /* 代码字体：优先常见等宽编程字体 */
-    --code-font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Menlo, Monaco,
+
+    /* 英文 / 数字：IBM Plex Sans（标题与正文同族，靠字重区分层级） */
+    --base-font-family: "IBM Plex Sans", var(--sys-font-family), sans-serif;
+    --article-font-family: var(--base-font-family);
+
+    /* 代码与元信息：IBM Plex Mono */
+    --code-font-family: "IBM Plex Mono", "JetBrains Mono", "Cascadia Code", Menlo, Monaco,
         Consolas, "Courier New", monospace;
+}
+
+/* ------------------------------------------------------------
+   元信息用等宽字体，加强「工程师风」：
+   日期、阅读时长、标签、分类徽章、统计数字、年份、页脚
+   ------------------------------------------------------------ */
+
+.article-meta,
+.article-category,
+.article-tags,
+.inline-meta,
+.section-count,
+.widget-title,
+.archives-date,
+.site-footer {
+    font-family: var(--code-font-family);
 }

@@ -17,7 +17,7 @@ favicon        = "img/favicon.png"
 [sidebar]
     emoji    = "🚀"
     subtitle = "记录技术、项目与生活"
-    avatar   = "img/avatar.jpg"
+    avatar   = "img/avatar.webp"
 
 # ===== 文章 =====
 [article]

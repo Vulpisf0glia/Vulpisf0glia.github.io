@@ -34,7 +34,7 @@ blog/
 │   └── scss/custom.scss   # 自定义样式：IBM Plex 字体、字体变量、元信息样式
 ├── static/fonts/          # 自托管字体：IBM Plex（拉丁）+ noto-sans-sc/（中文分片），含许可证
 ├── layouts/_partials/head/
-│   ├── custom.html        # 字体预加载 + 访问统计注入（按 params 开关）
+│   ├── custom.html        # 首屏 preload（字体 + 头像）+ 访问统计注入（按 params 开关）
 │   └── custom-font.html   # 移除了主题默认的 Google Fonts 加载（国内访问更快）
 ├── themes/hugo-theme-stack/   # 主题源码
 └── .github/workflows/deploy.yml  # 自动构建 + 部署
@@ -142,7 +142,7 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 | 顶部菜单项、顺序、图标 | 各页面 front matter 的 `menu.main`（`_index.md`、`page/*/index.md`） |
 | 颜色、间距等自定义样式 | `assets/scss/custom.scss` |
 | 字体（IBM Plex） | `assets/scss/custom.scss` + `static/fonts/`，详见下文「字体」 |
-| 头像 / favicon | 替换 `assets/img/avatar.jpg`（建议 240×240 的 JPG，几十 KB 即可）、`assets/img/favicon.png`（建议 96×96 PNG） |
+| 头像 / favicon | 替换 `assets/img/avatar.webp`（建议 240×240 WebP，10~20 KB；同步改 `params.toml` 的 `sidebar.avatar` 与 `head/custom.html` 里的 preload 路径）、`assets/img/favicon.png`（建议 96×96 PNG） |
 
 菜单图标可用：`home`、`archives`、`search`、`link`、`user`、`categories`、`tag`、`messages`、`rss` 等（对应 `themes/hugo-theme-stack/assets/icons/`）。
 

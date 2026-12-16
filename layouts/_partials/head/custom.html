@@ -3,6 +3,10 @@
 <link rel="preload" href="{{ "fonts/ibm-plex-sans-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
+{{- /* 预加载侧边栏头像：它位于首屏，且主题默认给它加了 loading="lazy"。
+       提前以高优先级请求，避免等 CSS/字体加载完才出现。 */ -}}
+<link rel="preload" href="{{ "img/avatar.webp" | relURL }}" as="image" fetchpriority="high">
+
 {{- /* 访问统计：由 config/_default/params.toml 的 [analytics] 驱动，默认关闭。
        只会加载 provider 对应的那一项，三项互斥。 */ -}}
 {{- with site.Params.analytics -}}

@@ -1,0 +1,27 @@
+{{- /* Giscus 评论：默认关闭；在 params.toml 的 [comments] 里启用并填好 repoID / categoryID。 */ -}}
+{{- with site.Params.comments -}}
+{{- if .enabled -}}
+<section class="comments">
+    <h2 class="comments-title">Comments</h2>
+    {{- with .giscus }}
+    <div id="giscus-container"></div>
+    <script src="https://giscus.app/client.js"
+        data-repo="{{ .repo }}"
+        data-repo-id="{{ .repoID }}"
+        data-category="{{ .category }}"
+        data-category-id="{{ .categoryID }}"
+        data-mapping="{{ .mapping }}"
+        data-strict="{{ .strict }}"
+        data-reactions-enabled="{{ .reactionsEnabled }}"
+        data-emit-metadata="{{ .emitMetadata }}"
+        data-input-position="{{ .inputPosition }}"
+        data-theme="{{ .lightTheme }}"
+        data-lang="{{ .lang }}"
+        data-loading="{{ .loading }}"
+        crossorigin="anonymous"
+        async>
+    </script>
+    {{- end }}
+</section>
+{{- end -}}
+{{- end -}}

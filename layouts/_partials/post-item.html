@@ -1,0 +1,17 @@
+{{- $page := .page -}}
+{{- $isNew := .isNew -}}
+{{- $fmt := site.Params.dateFormat.published | default "2006-01-02" -}}
+<li class="timeline-item">
+    <a class="card" href="{{ $page.RelPermalink }}">
+        <div class="card-head">
+            <span class="card-left">
+                {{- if $isNew }}<span class="badge-new">NEW</span>{{ end -}}
+                <span class="card-title">{{ $page.Title }}</span>
+            </span>
+            <time class="card-date" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format $fmt }}</time>
+        </div>
+        {{- with $page.Description }}
+        <p class="card-desc">{{ . }}</p>
+        {{- end }}
+    </a>
+</li>

@@ -1,0 +1,38 @@
+{{- $title := site.Title -}}
+{{- if not .IsHome -}}
+    {{- $title = printf "%s · %s" .Title site.Title -}}
+{{- end -}}
+{{- $desc := .Description | default site.Params.description -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" type="image/png" href="{{ site.Params.favicon | relURL }}">
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta name="twitter:card" content="summary">
+
+{{- /* 字体预加载：衬线标题/正文 + 等宽说明文字；头像也在首屏 */ -}}
+<link rel="preload" href="{{ "fonts/newsreader-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- with site.Params.avatar }}
+<link rel="preload" href="{{ . | relURL }}" as="image">
+{{- end }}
+
+{{- /* 数学公式（KaTeX）样式，仅在含公式的页面加载 */ -}}
+{{- if and .IsPage (or .Params.math (strings.Contains .RawContent "$")) }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+{{- end }}
+
+{{- /* 全站样式（scss/main.scss → 自动编译、压缩、指纹） */ -}}
+{{- $style := resources.Get "scss/main.scss" | toCSS (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import")) | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+
+{{- partial "analytics.html" . -}}

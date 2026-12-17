@@ -1,0 +1,8 @@
+<footer class="site-footer">
+    <span class="footer-name">{{ site.Title }}</span>
+    <span class="footer-links">
+        {{- range site.Menus.social }}
+        <a href="{{ .URL }}" target="_blank" rel="me noopener">{{ .Name }}</a>
+        {{- end }}
+    </span>
+</footer>

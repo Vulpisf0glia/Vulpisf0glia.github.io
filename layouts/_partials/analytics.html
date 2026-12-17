@@ -1,0 +1,19 @@
+{{- /* 访问统计：由 config/_default/params.toml 的 [analytics] 驱动，默认关闭。
+       只会加载 provider 对应的那一项，三项互斥。 */ -}}
+{{- with site.Params.analytics -}}
+{{- if and (eq .provider "cloudflare") .cloudflareToken }}
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ .cloudflareToken }}"}'></script>
+{{- end }}
+{{- if and (eq .provider "umami") .umamiScript .umamiWebsiteId }}
+    <script defer src="{{ .umamiScript }}" data-website-id="{{ .umamiWebsiteId }}"></script>
+{{- end }}
+{{- if and (eq .provider "google") .googleId }}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ .googleId }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "{{ .googleId }}");
+    </script>
+{{- end }}
+{{- end -}}

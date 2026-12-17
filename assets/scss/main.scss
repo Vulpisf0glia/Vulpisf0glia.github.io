@@ -1,0 +1,865 @@
+/* ============================================================
+   仿 https://www.pi.website 的「研究者手记」风格
+   - 纸白底色 + 纯黑文字 + 硬边卡片（1px 黑边 + 3px 偏移硬阴影）
+   - 衬线标题/正文 + 等宽说明文字；窄栏、左对齐、大量留白
+   - 字体全部自托管（SIL OFL 1.1），不依赖 Google Fonts
+     · 衬线：Newsreader（拉丁）+ Noto Serif SC 思源宋体（中文）
+     · 等宽：IBM Plex Mono（拉丁）+ Noto Sans SC（中文）
+   ============================================================ */
+
+/* 字体文件（@font-face 分片，自动生成）与语法高亮 */
+@import "noto-sans-sc";
+@import "noto-serif-sc";
+@import "chroma";
+
+/* ---------- 拉丁字体 ---------- */
+@font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Newsreader";
+    font-style: italic;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/newsreader-latin-wght-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/ibm-plex-mono-latin-400-italic.woff2") format("woff2");
+}
+
+/* ---------- 设计变量 ---------- */
+:root {
+    --bg: #f5f4ef;
+    --ink: #000000;
+    --ink-soft: #111111;
+    --muted: #686868;
+    --line: #d1d5db;
+    --border: #d4d3cb;
+    --border-hover: #c0bdad;
+    --card: #ffffff;
+    --hover-bg: #eceae3;
+    --yellow: #fbd45b;
+
+    --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-serif: "Newsreader", "Noto Serif SC", Georgia, "Times New Roman", "Songti SC", serif;
+
+    --col: 576px; /* 内容宽度，左右各 48px 内边距 → 672px */
+    --col-article: 720px;
+}
+
+/* ---------- 基础 ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--yellow);
+    color: #111;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- 页面容器（pi 风格：首页/列表左对齐，文章居中） ---------- */
+.page {
+    width: 100%;
+    max-width: calc(var(--col) + 96px);
+    padding: 48px;
+}
+
+.page--article {
+    max-width: calc(var(--col-article) + 96px);
+    margin: 0 auto;
+}
+
+/* ---------- 顶部：站点名 + 导航 ---------- */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.brand-avatar {
+    display: block;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--ink);
+}
+
+.brand-title {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.site-nav a {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    transition: color 0.15s ease, text-decoration-thickness 0.15s ease;
+}
+
+.site-nav a:hover {
+    text-decoration-thickness: 3px;
+}
+
+.site-nav a.is-active {
+    font-weight: 600;
+}
+
+/* ---------- 首页简介 ---------- */
+.home-intro {
+    margin: 32px 0 28px;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.home-note {
+    margin: -16px 0 28px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.home-note a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.home-note a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* ---------- 时间线列表 ---------- */
+.timeline {
+    position: relative;
+    list-style: none;
+    margin: 0 0 0 8px;
+    padding: 16px 0 16px 24px;
+    border-left: 1px solid var(--line);
+}
+
+.timeline-item {
+    position: relative;
+    margin: 0 0 16px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: -28px;
+    width: 7px;
+    height: 7px;
+    background: #111;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px var(--bg);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    transition: box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.card-left {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.card-date {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.card-desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.badge-new {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    flex-shrink: 0;
+    height: 16px;
+    padding: 0 4px;
+    background: var(--yellow);
+    color: #111;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+/* ---------- 分页 ---------- */
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.pager a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+/* ---------- 列表页/归档/分类标题 ---------- */
+.page-title {
+    margin: 8px 0 8px;
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.page-desc {
+    margin: 0 0 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.year-title {
+    margin: 28px 0 12px;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* ---------- 文章 ---------- */
+.article-head {
+    margin: 16px 0 0;
+}
+
+.article-title {
+    margin: 0 0 20px;
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+}
+
+/* 元信息（pi 的 Published / Email / Paper 行） */
+.meta {
+    display: grid;
+    gap: 2px;
+    margin: 0 0 32px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.meta > div {
+    display: flex;
+    gap: 16px;
+}
+
+.meta dt {
+    flex-shrink: 0;
+    width: 86px;
+    color: var(--muted);
+}
+
+.meta dd {
+    margin: 0;
+}
+
+.meta dd a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+.meta dd a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* 正文：文章用衬线；普通页面用等宽 */
+.prose {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+}
+
+.prose > :first-child {
+    margin-top: 0;
+}
+
+.prose > :last-child {
+    margin-bottom: 0;
+}
+
+.prose p {
+    margin: 0 0 1.1em;
+}
+
+.prose a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.prose a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+    font-family: var(--font-serif);
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.prose h2 {
+    margin: 1.8em 0 0.6em;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.prose h3 {
+    margin: 1.5em 0 0.5em;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.prose h4 {
+    margin: 1.3em 0 0.4em;
+    font-size: 1.05em;
+    font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+    margin: 0 0 1.1em;
+    padding-left: 1.4em;
+}
+
+.prose li {
+    margin: 0.28em 0;
+}
+
+.prose li > p {
+    margin-bottom: 0.4em;
+}
+
+.prose blockquote {
+    margin: 1.4em 0;
+    padding: 0 0 0 1em;
+    border-left: 2px solid var(--ink);
+    color: #333;
+}
+
+.prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.prose hr {
+    margin: 2em 0;
+    border: 0;
+    border-top: 1px solid var(--ink);
+}
+
+.prose img {
+    display: block;
+    margin: 1.4em 0;
+}
+
+.prose table {
+    width: 100%;
+    margin: 1.4em 0;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.prose th,
+.prose td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.prose th {
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* 行内代码与代码块 */
+.prose code {
+    padding: 2px 5px;
+    background: #eae8e1;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+}
+
+.prose pre {
+    margin: 1.4em 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+    -webkit-overflow-scrolling: touch;
+}
+
+.prose pre code {
+    padding: 0;
+    background: transparent;
+    font-size: inherit;
+}
+
+.prose .highlight {
+    margin: 1.4em 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.prose .highlight pre {
+    margin: 0;
+    border: 0;
+}
+
+.prose .chroma {
+    background-color: transparent;
+}
+
+/* 提示块（由 render-blockquote 钩子生成） */
+.prose .alert {
+    margin: 1.4em 0;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.prose .alert-title {
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.prose .alert-body {
+    font-family: var(--font-serif);
+    font-size: 0.9em;
+}
+
+.prose .alert-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* 等宽正文（关于页等普通页面，pi 的 Join Us 风格） */
+.prose--mono {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink);
+}
+
+.prose--mono p {
+    margin: 0 0 1.1em;
+}
+
+.prose--mono h2 {
+    margin: 2em 0 0.6em;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.prose--mono h3 {
+    margin: 1.6em 0 0.5em;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.prose--mono .alert {
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.prose--mono .alert-body {
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+/* 数学公式排版（KaTeX 渲染后） */
+.prose .katex-display {
+    margin: 1.2em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* ---------- 行列表（友链 / 分类 / 标签） ---------- */
+.rows {
+    margin: 20px 0 0;
+    border-top: 1px solid var(--border);
+}
+
+.row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.row:hover {
+    background: var(--hover-bg);
+}
+
+.row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.row-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.row-desc {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.row-meta {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* ---------- 搜索 ---------- */
+.search-input {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--ink);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+    transition: box-shadow 0.15s ease;
+}
+
+.search-input::placeholder {
+    color: var(--muted);
+}
+
+.search-input:focus {
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.search-hint {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.search-results:empty {
+    margin-top: 0;
+}
+
+/* ---------- 评论 ---------- */
+.comments {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.comments-title {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 48px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--ink);
+}
+
+.footer-name {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.footer-links {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+}
+
+.footer-links a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.footer-links a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* ---------- 404 ---------- */
+.notfound {
+    padding: 24px 0 8px;
+}
+
+.notfound-code {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 84px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.notfound-text {
+    margin: 16px 0 12px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.notfound a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 720px) {
+    .page,
+    .page--article {
+        padding: 16px;
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .brand-avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    .brand-title {
+        font-size: 24px;
+    }
+
+    .site-nav {
+        gap: 14px;
+    }
+
+    .site-nav a {
+        font-size: 13px;
+        text-underline-offset: 6px;
+    }
+
+    .article-title {
+        font-size: 30px;
+    }
+
+    .page-title {
+        font-size: 30px;
+    }
+
+    .prose {
+        font-size: 16.5px;
+        line-height: 1.8;
+    }
+
+    .prose--mono {
+        font-size: 14px;
+    }
+
+    .meta > div {
+        gap: 12px;
+    }
+
+    .meta dt {
+        width: 78px;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+}

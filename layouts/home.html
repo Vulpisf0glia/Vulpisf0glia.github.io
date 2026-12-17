@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- with site.Params.description }}
+<p class="home-intro">{{ . }}</p>
+{{- end }}
+{{- range site.Menus.social }}{{ if eq .Identifier "github" }}
+<p class="home-note"><a href="{{ .URL }}" target="_blank" rel="noopener">在 GitHub 上找到我 →</a></p>
+{{- end }}{{ end }}
+{{- $posts := where site.RegularPages "Section" "post" }}
+{{- $paginator := .Paginate $posts }}
+<ul class="timeline">
+    {{- range $i, $p := $paginator.Pages }}
+    {{ partial "post-item.html" (dict "page" $p "isNew" (and (eq $i 0) (eq $paginator.PageNumber 1))) }}
+    {{- end }}
+</ul>
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="pager">
+    {{- if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">← 较新</a>{{ else }}<span></span>{{ end }}
+    <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+    {{- if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">较早 →</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}
+{{ end }}

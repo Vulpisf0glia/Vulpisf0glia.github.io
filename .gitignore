@@ -8,3 +8,6 @@ resources/_gen/
 Thumbs.db
 .idea/
 .vscode/
+
+# Hugo 生成的编辑器提示
+assets/jsconfig.json

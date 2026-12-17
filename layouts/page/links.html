@@ -1,0 +1,17 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+<div class="rows">
+    {{- range .Params.links }}
+    <a class="row" href="{{ .website }}" target="_blank" rel="noopener">
+        <span class="row-main">
+            <span class="row-title">{{ .title }}</span>
+            {{- with .description }}<span class="row-desc">{{ . }}</span>{{ end }}
+        </span>
+        <span class="row-meta">↗</span>
+    </a>
+    {{- end }}
+</div>
+<div class="prose prose--mono">
+    {{ .Content }}
+</div>
+{{ end }}

@@ -18,8 +18,8 @@ readingTime: false
 
 ## 关于我
 
-- 专业 / 方向；工程力学，暨南大学南帆机甲大师战队队长
-- 感兴趣的方向：嵌入式、、算法、机器人
+- 专业 / 方向：工程力学，暨南大学南帆机甲大师战队队长
+- 感兴趣的方向：嵌入式、算法、机器人
 - 正在做的事：带队参加robomaster1v1机甲大师赛
 
 ## 这里会写什么
@@ -30,7 +30,8 @@ readingTime: false
 
 ## 本站
 
-- 框架：[Hugo](https://gohugo.io)，主题：[Stack](https://stack.cai.im)
+- 框架：[Hugo](https://gohugo.io)；样式：仿 [pi.website](https://www.pi.website/) 的自定义极简主题（纸白底色、衬线 + 等宽、硬边卡片）
+- 字体：Newsreader / IBM Plex Mono（拉丁）+ 思源宋体 / 思源黑体（中文），全部自托管
 - 托管：[GitHub Pages](https://pages.github.com)，由 GitHub Actions 自动构建部署
 - 评论：[Giscus](https://giscus.app)（基于 GitHub Discussions）
 

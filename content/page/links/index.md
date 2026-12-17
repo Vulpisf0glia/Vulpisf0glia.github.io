@@ -1,6 +1,7 @@
 ---
 title: 友链
 slug: links
+layout: links
 menu:
     main:
         name: 友链
@@ -14,9 +15,9 @@ links:
     - title: Hugo
       description: 本站使用的静态网站生成器，Go 编写，构建极快。
       website: https://gohugo.io
-    - title: Stack
-      description: 本站使用的 Hugo 主题：经典左侧栏 + 卡片文章列表。
-      website: https://stack.cai.im
+    - title: pi.website
+      description: 本站的样式参考：Physical Intelligence 的极简研究手记风格。
+      website: https://www.pi.website/
     - title: Giscus
       description: 基于 GitHub Discussions 的评论系统，本站评论区用它。
       website: https://giscus.app
@@ -28,4 +29,4 @@ links:
 这里是友链页。想交换友链？欢迎在 [GitHub](https://github.com/Vulpisf0glia) 上联系我。
 
 > 上面是几个示例条目，直接编辑本页 front matter 里的 `links` 列表即可增删。
-> 每条支持 `title`、`description`、`website`，还可以加 `image`（本地图片放同目录，或直接写外链）。
+> 每条支持 `title`、`description`、`website`，标题和说明会渲染成上面的行。

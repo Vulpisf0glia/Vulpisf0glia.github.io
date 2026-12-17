@@ -1,55 +1,18 @@
-# ===== 页面与文章 =====
-# 这些分区（section）的文章会出现在首页和归档页
-mainSections   = ["post"]
-rssFullContent = true
-favicon        = "img/favicon.png"
+# ===== 站点信息 =====
+# 首页简介（首页大段文字 + meta description 的默认值）
+description = "记录技术、项目与生活：学习笔记、项目复盘，以及一些随想。"
 
-[footer]
-    since      = 2026
-    customText = ""
+# 这些分区的文章会出现在首页、归档页、搜索里
+mainSections = ["post"]
+
+# 头像与 favicon（文件在 assets/img/）
+avatar  = "img/avatar.webp"
+favicon = "img/favicon.png"
 
 [dateFormat]
-    # ISO 风格日期，配合 IBM Plex Mono 的「工程师风」；想恢复中文长日期可改回 ":date_long"
+    # ISO 风格日期，配合等宽字体的「研究者手记」风格
     published   = "2006-01-02"
     lastUpdated = "2006-01-02"
-
-# ===== 左侧栏 =====
-[sidebar]
-    emoji    = "🚀"
-    subtitle = "记录技术、项目与生活"
-    avatar   = "img/avatar.webp"
-
-# ===== 文章 =====
-[article]
-    headingAnchor = true   # 标题锚点，方便分享小节链接
-    math          = true   # 全站启用 KaTeX 数学公式（单篇文章可用 front matter 的 math 覆盖）
-    toc           = true   # 文章目录
-    readingTime   = true   # 预计阅读时间
-
-    [article.list]
-        showTags = true    # 首页文章列表显示标签
-
-    [article.license]
-        enabled = true
-        default = "本文采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可协议"
-
-# ===== 首页右侧栏小组件 =====
-[widgets]
-    homepage = [
-        { type = "search" },
-        { type = "categories", params = { limit = 10 } },
-        { type = "tag-cloud", params = { limit = 12 } },
-    ]
-    page = [{ type = "toc" }]
-
-# ===== 配色与深色模式 =====
-[colorScheme]
-    toggle  = true
-    default = "auto"   # auto 跟随系统；可改为 light 或 dark
-
-[opengraph.twitter]
-    site = ""
-    card = "summary_large_image"
 
 # ===== 评论（Giscus）=====
 # repoID 已填好（仓库的 node ID）；还差 Discussions 分类的 categoryID。

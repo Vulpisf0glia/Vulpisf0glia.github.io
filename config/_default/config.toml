@@ -6,10 +6,8 @@
 baseURL = "https://vulpisf0glia.github.io/"
 title   = "Vulpisfoglia 的博客"
 
-# 主题已内置在 themes/hugo-theme-stack，不依赖 Hugo Modules，构建时无需联网拉取主题。
-theme = "hugo-theme-stack"
-
-# 中文站点：主题的中文翻译在 themes/hugo-theme-stack/i18n/zh.toml
+# 样式为仿 https://www.pi.website 的自定义极简主题，模板在 layouts/，样式在 assets/scss/main.scss，
+# 不再依赖任何外部主题。
 defaultContentLanguage = "zh"
 locale                 = "zh-cn"
 hasCJKLanguage         = true

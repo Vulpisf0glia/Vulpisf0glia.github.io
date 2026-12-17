@@ -1,6 +1,6 @@
 ---
 title: Markdown 写作速查
-description: 这份博客里最常用的 Markdown 语法，以及 Stack 主题的几种增强：提示块、代码高亮、数学公式。
+description: 这份博客里最常用的 Markdown 语法，以及本站支持的几种增强：提示块、代码高亮、数学公式。
 slug: markdown-cheatsheet
 date: 2026-12-15 18:30:00+0800
 categories:
@@ -66,7 +66,7 @@ def hello(name: str) -> str:
 
 ## 提示块（Alert）
 
-Stack 支持 GitHub 风格的提示块，写法是在引用里加类型标记：
+本站支持 GitHub 风格的提示块，写法是在引用里加类型标记：
 
 ```markdown
 > [!NOTE]
@@ -126,6 +126,6 @@ $$
 
 ---
 
-## 目录
+## 标题锚点
 
-文章右侧目录会根据 `##` / `###` 标题自动生成，无需手动维护。
+每个 `##` / `###` 标题都会自动生成锚点（例如 `#标题与强调`），直接在地址栏加上 `#标题` 就能跳到对应小节。

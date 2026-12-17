@@ -1,0 +1,56 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+<input id="search-input" class="search-input" type="search" placeholder="输入关键词…" autocomplete="off" aria-label="搜索文章">
+<p class="search-hint" id="search-hint">支持标题、摘要、正文与标签；输入后即时筛选。</p>
+<div class="search-results" id="search-results"></div>
+<script>
+(function () {
+    var input = document.getElementById("search-input");
+    var results = document.getElementById("search-results");
+    var hint = document.getElementById("search-hint");
+    var jsonUrl = "{{ with .OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}";
+    var data = null;
+    var idle = hint.textContent;
+
+    function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+    }
+
+    function norm(s) {
+        return String(s || "").toLowerCase();
+    }
+
+    function render() {
+        if (!data) return;
+        var q = norm(input.value).trim();
+        if (!q) {
+            results.innerHTML = "";
+            hint.textContent = idle;
+            return;
+        }
+        var hits = data.filter(function (p) {
+            var hay = [p.title, p.description, p.content, (p.tags || []).join(" "), (p.categories || []).join(" ")].join(" ");
+            return norm(hay).indexOf(q) !== -1;
+        });
+        hint.textContent = "找到 " + hits.length + " 篇文章";
+        results.innerHTML = hits.map(function (p) {
+            return '<a class="card" href="' + esc(p.permalink) + '">'
+                + '<div class="card-head"><span class="card-left"><span class="card-title">' + esc(p.title) + '</span></span>'
+                + '<span class="card-date">' + esc(p.date) + '</span></div>'
+                + (p.description ? '<p class="card-desc">' + esc(p.description) + '</p>' : '')
+                + '</a>';
+        }).join("");
+    }
+
+    fetch(jsonUrl)
+        .then(function (r) { return r.json(); })
+        .then(function (d) { data = d; render(); })
+        .catch(function () { hint.textContent = "搜索索引加载失败，请刷新重试。"; });
+
+    input.addEventListener("input", render);
+    input.focus();
+})();
+</script>
+{{ end }}

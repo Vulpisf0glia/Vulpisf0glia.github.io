@@ -1,0 +1,17 @@
+{{- $needsMath := and .IsPage (or .Params.math (strings.Contains .RawContent "$")) -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "zh-cn" }}">
+<head>
+    {{- partial "head.html" . -}}
+</head>
+<body>
+    <div class="page {{ if and .IsPage (ne .Section "page") }}page--article{{ else }}page--list{{ end }}">
+        {{ partial "header.html" . }}
+        <main>
+            {{ block "main" . }}{{ end }}
+        </main>
+        {{ partial "footer.html" . }}
+    </div>
+    {{- if $needsMath }}{{ partial "math.html" . }}{{ end -}}
+</body>
+</html>

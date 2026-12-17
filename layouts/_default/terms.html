@@ -1,0 +1,17 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+{{- with .Description }}
+<p class="page-desc">{{ . }}</p>
+{{- end }}
+<div class="rows">
+    {{- range .Pages }}
+    <a class="row" href="{{ .RelPermalink }}">
+        <span class="row-main">
+            <span class="row-title">{{ .LinkTitle }}</span>
+            {{- with .Description }}<span class="row-desc">{{ . }}</span>{{ end }}
+        </span>
+        <span class="row-meta">{{ len .Pages }} 篇</span>
+    </a>
+    {{- end }}
+</div>
+{{ end }}

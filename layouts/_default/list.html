@@ -1,0 +1,19 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+{{- with .Description }}
+<p class="page-desc">{{ . }}</p>
+{{- end }}
+{{- $paginator := .Paginate .Pages }}
+<ul class="timeline">
+    {{- range $paginator.Pages }}
+    {{ partial "post-item.html" (dict "page" . "isNew" false) }}
+    {{- end }}
+</ul>
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="pager">
+    {{- if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">← 上一页</a>{{ else }}<span></span>{{ end }}
+    <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+    {{- if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">下一页 →</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}
+{{ end }}

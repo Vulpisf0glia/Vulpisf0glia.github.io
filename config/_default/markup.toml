@@ -5,7 +5,7 @@
 [goldmark.extensions.passthrough]
     enable = true
 
-    # LaTeX 数学公式（与 params.toml 的 article.math = true 配合）
+    # LaTeX 数学公式（含 $...$ / $$...$$ 的页面会自动加载 KaTeX）
     # https://gohugo.io/content-management/mathematics/
     [goldmark.extensions.passthrough.delimiters]
         block  = [['\[', '\]'], ['$$', '$$']]
@@ -16,11 +16,13 @@
     ordered    = true
     startLevel = 2
 
+# 代码高亮：用 Chroma 的 class 输出（配色在 assets/scss/_chroma.scss），
+# 不显示行号，更贴近 pi.website 的极简代码块。
 [highlight]
     noClasses          = false
     codeFences         = true
     guessSyntax        = true
     lineNoStart        = 1
-    lineNos            = true
-    lineNumbersInTable = true
+    lineNos            = false
+    lineNumbersInTable = false
     tabWidth           = 4

@@ -1,0 +1,15 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+{{- with .Description }}
+<p class="page-desc">{{ . }}</p>
+{{- end }}
+{{- $posts := (where site.RegularPages "Section" "post").ByDate.Reverse }}
+{{- range $posts.GroupByDate "2006" }}
+<h2 class="year-title">{{ .Key }}</h2>
+<ul class="timeline">
+    {{- range .Pages }}
+    {{ partial "post-item.html" (dict "page" . "isNew" false) }}
+    {{- end }}
+</ul>
+{{- end }}
+{{ end }}

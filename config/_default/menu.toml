@@ -1,25 +1,14 @@
-# 主菜单（首页 / 归档 / 搜索 / 友链 / 关于）写在各自页面的 front matter 里：
+# 页脚的社交链接与 RSS。
+# 顶部主导航（首页 / 归档 / 搜索 / 友链 / 关于）写在各自页面的 front matter 里：
 #   content/_index.md、content/page/archives/index.md、content/page/search/index.md、
 #   content/page/links/index.md、content/page/about/index.md
-# 这里只配置左侧栏底部的社交链接与 RSS。
-#
-# 图标名对应 themes/hugo-theme-stack/assets/icons/<name>.svg，
-# 例如：brand-github、brand-twitter、rss、link、messages、user。
 
 [[social]]
     identifier = "github"
     name       = "GitHub"
     url        = "https://github.com/Vulpisf0glia"
 
-    [social.params]
-        icon   = "brand-github"
-        newtab = true
-
 [[social]]
     identifier = "rss"
     name       = "RSS 订阅"
     url        = "/index.xml"
-
-    [social.params]
-        icon   = "rss"
-        newtab = true

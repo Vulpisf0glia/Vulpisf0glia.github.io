@@ -5,12 +5,12 @@
     {{- partial "head.html" . -}}
 </head>
 <body>
-    <div class="page {{ if and .IsPage (ne .Section "page") }}page--article{{ else }}page--list{{ end }}">
-        {{ partial "header.html" . }}
-        <main>
+    <div class="layout">
+        {{ partial "sidebar.html" . }}
+        <main class="content">
             {{ block "main" . }}{{ end }}
+            {{ partial "footer.html" . }}
         </main>
-        {{ partial "footer.html" . }}
     </div>
     {{- if $needsMath }}{{ partial "math.html" . }}{{ end -}}
 </body>

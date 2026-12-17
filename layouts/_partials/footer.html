@@ -1,8 +1,4 @@
 <footer class="site-footer">
-    <span class="footer-name">{{ site.Title }}</span>
-    <span class="footer-links">
-        {{- range site.Menus.social }}
-        <a href="{{ .URL }}" target="_blank" rel="me noopener">{{ .Name }}</a>
-        {{- end }}
-    </span>
+    <span>© {{ now.Format "2006" }} {{ site.Title }}</span>
+    <span>用 <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> 构建</span>
 </footer>

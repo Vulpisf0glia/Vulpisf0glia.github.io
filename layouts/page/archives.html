@@ -6,10 +6,10 @@
 {{- $posts := (where site.RegularPages "Section" "post").ByDate.Reverse }}
 {{- range $posts.GroupByDate "2006" }}
 <h2 class="year-title">{{ .Key }}</h2>
-<ul class="timeline">
+<div class="post-list">
     {{- range .Pages }}
-    {{ partial "post-item.html" (dict "page" . "isNew" false) }}
+    {{ partial "post-item.html" (dict "page" . "isNew" false "heading" "h3") }}
     {{- end }}
-</ul>
+</div>
 {{- end }}
 {{ end }}

@@ -3,11 +3,14 @@
 {{- with .Description }}
 <p class="page-desc">{{ . }}</p>
 {{- end }}
+{{- $isCat := eq .Data.Plural "categories" }}
 <div class="rows">
-    {{- range .Pages }}
+    {{- range .Pages.ByWeight }}
+    {{- $color := "" }}
+    {{- if $isCat }}{{ with .Params.style }}{{ with .background }}{{ $color = . }}{{ end }}{{ end }}{{ end }}
     <a class="row" href="{{ .RelPermalink }}">
         <span class="row-main">
-            <span class="row-title">{{ .LinkTitle }}</span>
+            <span class="row-title">{{ if $color }}<span class="dot" style="--cat: {{ $color }}"></span>{{ else }}<span class="dot"></span>{{ end }}{{ if $isCat }}{{ .LinkTitle }}{{ else }}#{{ .LinkTitle }}{{ end }}</span>
             {{- with .Description }}<span class="row-desc">{{ . }}</span>{{ end }}
         </span>
         <span class="row-meta">{{ len .Pages }} 篇</span>

@@ -5,6 +5,7 @@
 {{- $desc := .Description | default site.Params.description -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
@@ -18,6 +19,19 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta name="twitter:card" content="summary">
+
+{{- /* 深浅色：在 CSS 加载前就设好 data-theme，避免闪白/闪黑 */ -}}
+<script>
+    (function () {
+        try {
+            var t = localStorage.getItem("theme");
+            if (!t) {
+                t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    })();
+</script>
 
 {{- /* 字体预加载：衬线标题/正文 + 等宽说明文字；头像也在首屏 */ -}}
 <link rel="preload" href="{{ "fonts/newsreader-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>

@@ -22,6 +22,16 @@
         return String(s || "").toLowerCase();
     }
 
+    function card(p) {
+        return '<a class="post-card" href="' + esc(p.permalink) + '" style="--cat: ' + esc(p.color || "var(--ink)") + '">'
+            + '<div class="post-meta">'
+            + (p.category ? '<span class="post-cat"><span class="dot"></span>' + esc(p.category) + '</span>' : '')
+            + '<span class="meta-right">' + esc(p.date) + ' · ' + (p.minutes || 1) + ' 分钟</span></div>'
+            + '<h2 class="post-title">' + esc(p.title) + '</h2>'
+            + (p.description ? '<p class="post-desc">' + esc(p.description) + '</p>' : '')
+            + '</a>';
+    }
+
     function render() {
         if (!data) return;
         var q = norm(input.value).trim();
@@ -35,13 +45,7 @@
             return norm(hay).indexOf(q) !== -1;
         });
         hint.textContent = "找到 " + hits.length + " 篇文章";
-        results.innerHTML = hits.map(function (p) {
-            return '<a class="card" href="' + esc(p.permalink) + '">'
-                + '<div class="card-head"><span class="card-left"><span class="card-title">' + esc(p.title) + '</span></span>'
-                + '<span class="card-date">' + esc(p.date) + '</span></div>'
-                + (p.description ? '<p class="card-desc">' + esc(p.description) + '</p>' : '')
-                + '</a>';
-        }).join("");
+        results.innerHTML = hits.map(card).join("");
     }
 
     fetch(jsonUrl)

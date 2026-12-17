@@ -30,8 +30,9 @@ readingTime: false
 
 ## 本站
 
-- 框架：[Hugo](https://gohugo.io)；样式：仿 [pi.website](https://www.pi.website/) 的自定义极简主题（纸白底色、衬线 + 等宽、硬边卡片）
+- 框架：[Hugo](https://gohugo.io)；样式：自建极简主题——取 [pi.website](https://www.pi.website/) 的纸白/衬线+等宽气质，融合经典博客的左侧栏与卡片列表
 - 字体：Newsreader / IBM Plex Mono（拉丁）+ 思源宋体 / 思源黑体（中文），全部自托管
+- 配色：浅色（纸白）/ 深色（墨黑）两套，侧边栏底部可切换，默认跟随系统
 - 托管：[GitHub Pages](https://pages.github.com)，由 GitHub Actions 自动构建部署
 - 评论：[Giscus](https://giscus.app)（基于 GitHub Discussions）
 

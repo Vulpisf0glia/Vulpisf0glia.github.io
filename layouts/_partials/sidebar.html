@@ -1,0 +1,61 @@
+<aside class="sidebar">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}">
+        {{- with site.Params.avatar }}
+        <img class="brand-avatar" src="{{ . | relURL }}" width="68" height="68" alt="Avatar">
+        {{- end }}
+        <span class="brand-title">{{ site.Title }}</span>
+    </a>
+    {{- with site.Params.tagline }}
+    <p class="tagline">{{ . }}</p>
+    {{- end }}
+
+    <nav class="nav" aria-label="主导航">
+        {{- range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if eq .URL $.RelPermalink }} class="is-active"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+    </nav>
+
+    {{- with site.GetPage "categories" }}
+    <div class="side-block">
+        <div class="side-label">分类</div>
+        <ul class="cats">
+            {{- range .Pages.ByWeight }}
+            {{- $color := "#111111" }}
+            {{- with .Params.style }}{{ with .background }}{{ $color = . }}{{ end }}{{ end }}
+            <li>
+                <a class="cat-link" href="{{ .RelPermalink }}" style="--cat: {{ $color }}">
+                    <span class="dot"></span>
+                    <span class="cat-name">{{ .LinkTitle }}</span>
+                    <span class="cat-count">{{ len .Pages }}</span>
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+    </div>
+    {{- end }}
+
+    <div class="sidebar-foot">
+        {{- range site.Menus.social }}
+        <a href="{{ .URL }}" target="_blank" rel="me noopener">{{ .Name }}</a>
+        {{- end }}
+        <button class="theme-toggle" type="button" aria-label="切换深浅色模式"><span aria-hidden="true">◐</span> <span class="theme-label">深色</span></button>
+    </div>
+</aside>
+<script>
+    (function () {
+        var root = document.documentElement;
+        var btn = document.querySelector(".theme-toggle");
+        if (!btn) return;
+        var label = btn.querySelector(".theme-label");
+        function sync() {
+            if (label) label.textContent = root.dataset.theme === "dark" ? "浅色" : "深色";
+        }
+        sync();
+        btn.addEventListener("click", function () {
+            var next = root.dataset.theme === "dark" ? "light" : "dark";
+            root.dataset.theme = next;
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            sync();
+        });
+    })();
+</script>

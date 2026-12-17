@@ -1,17 +1,26 @@
 {{- $page := .page -}}
 {{- $isNew := .isNew -}}
+{{- $heading := .heading | default "h2" -}}
 {{- $fmt := site.Params.dateFormat.published | default "2006-01-02" -}}
-<li class="timeline-item">
-    <a class="card" href="{{ $page.RelPermalink }}">
-        <div class="card-head">
-            <span class="card-left">
-                {{- if $isNew }}<span class="badge-new">NEW</span>{{ end -}}
-                <span class="card-title">{{ $page.Title }}</span>
-            </span>
-            <time class="card-date" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format $fmt }}</time>
-        </div>
-        {{- with $page.Description }}
-        <p class="card-desc">{{ . }}</p>
-        {{- end }}
-    </a>
-</li>
+{{- $cat := "" -}}
+{{- $catColor := "var(--ink)" -}}
+{{- with $page.GetTerms "categories" -}}
+    {{- $t := index . 0 -}}
+    {{- $cat = $t.LinkTitle -}}
+    {{- with $t.Params.style -}}{{- with .background -}}{{- $catColor = . -}}{{- end -}}{{- end -}}
+{{- end -}}
+<a class="post-card" href="{{ $page.RelPermalink }}" style="--cat: {{ $catColor }}">
+    <div class="post-meta">
+        {{- with $cat }}<span class="post-cat"><span class="dot"></span>{{ . }}</span>{{ end -}}
+        {{- if $isNew }}<span class="tag-new">NEW</span>{{ end -}}
+        <span class="meta-right"><time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format $fmt }}</time> · {{ $page.ReadingTime }} 分钟</span>
+    </div>
+    {{- if eq $heading "h3" }}
+    <h3 class="post-title">{{ $page.Title }}</h3>
+    {{- else }}
+    <h2 class="post-title">{{ $page.Title }}</h2>
+    {{- end }}
+    {{- with $page.Description }}
+    <p class="post-desc">{{ . }}</p>
+    {{- end }}
+</a>

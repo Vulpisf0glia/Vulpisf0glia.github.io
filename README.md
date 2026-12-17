@@ -1,6 +1,6 @@
 # Vulpisfoglia 的博客
 
-基于 **Hugo** 的个人博客，样式是一套仿 [pi.website](https://www.pi.website/) 的自定义极简主题（纸白底色、纯黑文字、衬线标题 + 等宽说明、硬边卡片），使用 **GitHub Actions** 自动构建并发布到 **GitHub Pages**。
+基于 **Hugo** 的个人博客，自建了一套「研究手记 × 个人博客」的融合主题：取 [pi.website](https://www.pi.website/) 的纸白底色、衬线标题 + 等宽说明、克制的留白与硬边质感，同时保留经典博客的左侧栏、分类颜色、阅读时长、上下篇、搜索与深浅色切换。使用 **GitHub Actions** 自动构建并发布到 **GitHub Pages**。
 
 仓库：<https://github.com/Vulpisf0glia/Vulpisf0glia.github.io>  
 线上地址：<https://vulpisf0glia.github.io/>
@@ -13,26 +13,27 @@
 blog/
 ├── config/_default/
 │   ├── config.toml        # 站点标题、baseURL、语言
-│   ├── params.toml        # 简介、头像、日期格式、评论、统计
-│   ├── menu.toml          # 社交链接（GitHub / RSS，显示在页脚）
+│   ├── params.toml        # 简介、签名、头像、日期格式、评论、统计
+│   ├── menu.toml          # 页脚社交链接（GitHub / RSS）
 │   ├── markup.toml        # Markdown / 数学公式 / 代码高亮
 │   └── permalinks.toml    # 链接格式：文章 /p/<slug>/，页面 /<slug>/
 ├── content/
 │   ├── _index.md          # 首页菜单项
 │   ├── post/              # 文章（每篇一个文件夹）
 │   ├── page/              # 关于 / 友链 / 归档 / 搜索
-│   ├── categories/        # 分类（带描述）
+│   ├── categories/        # 分类（颜色 + 描述 + 排序权重）
 │   └── tags/              # 标签
 ├── assets/
 │   └── scss/
-│       ├── main.scss      # 全部样式：配色、排版、卡片、响应式
-│       ├── _chroma.scss   # 代码高亮配色（自动生成）
+│       ├── main.scss      # 全部样式：两套配色、布局、卡片、正文、响应式
+│       ├── _chroma.scss   # 代码高亮（浅色，自动生成）
+│       ├── _chroma-dark.scss  # 代码高亮（深色，自动生成）
 │       └── _noto-*.scss   # 中文衬线/黑体字体分片（自动生成）
 ├── layouts/               # 自定义模板
 │   ├── _default/          # baseof / single / list / terms
-│   ├── home.html          # 首页（时间线）
+│   ├── home.html          # 首页
 │   ├── page/              # archives / links / search
-│   ├── _partials/         # head、header、footer、post-item、comments……
+│   ├── _partials/         # head、sidebar、footer、post-item、comments……
 │   ├── _markup/           # 提示块 render hook
 │   ├── 404.html
 │   └── rss.xml
@@ -82,7 +83,7 @@ hugo new content post/my-new-post/index.md
 ```yaml
 ---
 title: 文章标题
-description: 一句话摘要，显示在时间线卡片和搜索结果里。
+description: 一句话摘要，显示在卡片和搜索结果里。
 slug: my-new-post            # 决定链接：/p/my-new-post/
 date: 2026-12-15 20:00:00+0800
 categories:
@@ -98,11 +99,12 @@ draft: false                # true = 草稿，本地 -D 可见，不会发布
 
 - **图片**：把图片放进文章同目录，正文里用 `![说明](cover.jpg)` 引用；
 - **数学公式**：含 `$...$` / `$$...$$` 的页面会自动加载 KaTeX 渲染（无需额外开关）；
-- **提示块**：`> [!NOTE]` / `> [!TIP]` / `> [!WARNING]` 等会渲染成带标题的卡片；
+- **提示块**：`> [!NOTE]` / `> [!TIP]` / `> [!WARNING]` 等会渲染成带标题的小卡片；
+- **阅读时长**：自动按字数计算，显示在卡片和文章页；
+- **分类颜色**：在 `content/categories/<分类名>/_index.md` 的 `style.background` 里改，会同步应用到侧边栏圆点、卡片左边框与悬停阴影；
 - **单篇开关**：`comments: false` 关评论；
-- **分类**：想加新分类，在 `content/categories/<分类名>/_index.md` 建一个文件（写 `title`、`description`），并把文章的 `categories` 改成同名即可；
-- **站内链接**：用 `[关于]({{< relref "/page/about" >}})` 这种 relref 写法，以后改仓库名或换域名也不会断；
-- **首页排序**：默认按日期倒序；给文章加 `weight: 1` 可以把它置顶（首页第一条会带黄色 `NEW` 标记）。
+- **首页排序**：默认按日期倒序；给文章加 `weight: 1` 可以把它置顶（置顶的第一条会带黄色 `NEW` 标记）；
+- **站内链接**：用 `[关于]({{< relref "/page/about" >}})` 这种 relref 写法，以后改仓库名或换域名也不会断。
 
 ## 发布到 GitHub Pages
 
@@ -124,27 +126,29 @@ push 到 `main` 后 Actions 会自动构建部署，完成后访问 <https://vul
 | --- | --- |
 | 站点标题、baseURL、每页文章数 | `config/_default/config.toml` |
 | 首页简介（大段文字 + 默认 meta description） | `config/_default/params.toml` → `description` |
+| 侧边栏签名 | `config/_default/params.toml` → `tagline` |
 | 头像、favicon | 替换 `static/img/avatar.webp`、`static/img/favicon.png`（路径在 `params.toml` 的 `avatar` / `favicon`） |
 | 日期格式 | `config/_default/params.toml` → `[dateFormat]`（现在是 ISO 风格 `2026-12-15`） |
+| 分类顺序 / 颜色 | `content/categories/<分类名>/_index.md` 的 `weight` / `style.background` |
 | 评论（Giscus） | `config/_default/params.toml` → `[comments]` |
 | 访问统计 | `config/_default/params.toml` → `[analytics]` |
-| 页脚社交链接 / RSS | `config/_default/menu.toml` |
-| 顶部菜单项与顺序 | 各页面 front matter 里的 `menu.main`（`content/_index.md`、`content/page/*/index.md`） |
-| 配色、字号、卡片、间距 | `assets/scss/main.scss` 顶部的 `:root` 变量与后面各节 |
+| 顶部导航 / 页脚社交链接 | `content/_index.md`、`content/page/*/index.md` 的 `menu.main`；`config/_default/menu.toml` |
+| 浅色/深色配色、字号、间距 | `assets/scss/main.scss` 顶部 `:root` 与 `html[data-theme="dark"]` |
 | 字体 | `static/fonts/` + `assets/scss/main.scss` 里的 `@font-face` 与 `--font-mono` / `--font-serif` |
 | 友链列表 | `content/page/links/index.md` 的 `links:` 列表 |
 | 关于页 | `content/page/about/index.md` |
 
-## 样式说明（pi.website 风格）
+## 样式说明（融合设计）
 
-- **配色**：纸白 `#f5f4ef` 底色、纯黑文字、灰 `#686868` 辅助文字、浅灰时间线 `#d1d5db`、黄色 `#fbd45b` NEW 徽章；都在 `main.scss` 的 `:root` 里，可以整体换肤。
-- **布局**：首页 / 归档 / 搜索 / 友链 / 关于是左对齐窄栏（内容 576px，两侧 48px 留白）；文章页居中（内容 720px）。窄屏自动收成单栏。
-- **组件**：时间线（竖线 + 7px 小方块节点）、硬边卡片（1px 黑边 + 3px 硬阴影，悬停变 5px）、黄色 NEW 标签、元信息 `Published / Category / Tags` 行、行列表（友链 / 分类 / 标签）与提示块。
+- **两套配色**：浅色是纸白 `#f5f4ef` + 纯黑文字，深色是墨黑 `#171614` + 米白文字；都定义在 `main.scss` 的 `:root` / `html[data-theme="dark"]` 里。侧边栏底部的「◐ 深色 / 浅色」可手动切换，默认跟随系统偏好，选择会记在 `localStorage`。
+- **布局**：桌面端左侧栏（头像、站名、签名、导航、分类、社交与主题切换，滚动时吸顶）+ 右侧内容栏；窄屏时侧边栏收成顶部信息区。**没有时间线**，文章列表是卡片式排列。
+- **文章卡片**：白底 + 左侧 3px 分类色条 + 1px 细边框；悬停时边框变黑、并出现 4px 分类色硬阴影与轻微上移；卡片内依次是分类（彩色小方块 + 名称）、黄色 `NEW`（仅最新一篇）、日期与阅读时长、衬线标题、等宽摘要。
+- **文章页**：分类色边标签 + 日期 · 阅读时长 → 衬线大标题 → 衬线导语 → 衬线正文 → `#标签` → 上一篇/下一篇卡片 → 评论（可选）。
+- **行列表**：友链、分类、标签页用通栏行列表，悬停有浅色底。
 - **字体**（全部自托管，SIL OFL 1.1，不依赖 Google Fonts）：
-  - 衬线：**Newsreader**（拉丁）+ **Noto Serif SC 思源宋体**（中文）—— 站点标题、文章标题、文章正文；
-  - 等宽：**IBM Plex Mono**（拉丁）+ **Noto Sans SC 思源黑体**（中文）—— 列表、导航、元信息、代码；
-  - 中文字体按 101 个 `unicode-range` 分片存放，浏览器只下载当前页面用到的字形分片。
-- 字体文件与许可证都在 `static/fonts/`；`_noto-*.scss` 与 `_chroma.scss` 是自动生成的，不要手改。
+  - 衬线：**Newsreader**（拉丁）+ **Noto Serif SC 思源宋体**（中文）—— 站名、标题、文章正文；
+  - 等宽：**IBM Plex Mono**（拉丁）+ **Noto Sans SC 思源黑体**（中文）—— 导航、卡片元信息、列表、代码；
+  - 中文字体按 101 个 `unicode-range` 分片存放，浏览器只下载当前页面用到的字形分片；字体文件与许可证都在 `static/fonts/`，`_noto-*.scss` 与 `_chroma*.scss` 是自动生成的，不要手改。
 
 ## 评论系统（Giscus）
 
@@ -181,6 +185,7 @@ push 到 `main` 后 Actions 会自动构建部署，完成后访问 <https://vul
 | 统计没数据 | `provider` 与所填字段是否匹配；Cloudflare 站点域名是否填对 |
 | 文章不见了 | `draft: true` 或 `date` 写成了未来时间；`slug` 是否重复 |
 | 图片裂了 | 文章图片放同目录；`baseURL` 是否正确；头像/favicon 在 `static/img/` |
+| 深色模式颜色不对 | 检查 `main.scss` 的 `html[data-theme="dark"]` 变量；清一下站点 `localStorage.theme` 重试 |
 | 国内访问慢 | `github.io` 是海外 CDN；可同时部署 Cloudflare Pages 或绑定自定义域名 |
 | 页面里出现 `/page/1/` | 隐藏的 `page` 分区生成的分页跳转，正常现象，可忽略 |
 

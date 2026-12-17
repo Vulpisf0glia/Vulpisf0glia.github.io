@@ -4,11 +4,11 @@
 <p class="page-desc">{{ . }}</p>
 {{- end }}
 {{- $paginator := .Paginate .Pages }}
-<ul class="timeline">
+<div class="post-list">
     {{- range $paginator.Pages }}
-    {{ partial "post-item.html" (dict "page" . "isNew" false) }}
+    {{ partial "post-item.html" (dict "page" . "isNew" false "heading" "h2") }}
     {{- end }}
-</ul>
+</div>
 {{- if gt $paginator.TotalPages 1 }}
 <nav class="pager">
     {{- if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">← 上一页</a>{{ else }}<span></span>{{ end }}

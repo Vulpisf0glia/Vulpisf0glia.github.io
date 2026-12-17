@@ -1,11 +1,21 @@
 {{- $pages := (where site.RegularPages "Section" "post").ByDate.Reverse -}}
 {{- $out := slice -}}
 {{- range $pages -}}
+  {{- $catName := "" -}}
+  {{- $catColor := "var(--ink)" -}}
+  {{- with .GetTerms "categories" -}}
+    {{- $t := index . 0 -}}
+    {{- $catName = $t.LinkTitle -}}
+    {{- with $t.Params.style -}}{{- with .background -}}{{- $catColor = . -}}{{- end -}}{{- end -}}
+  {{- end -}}
   {{- $out = $out | append (dict
       "title" .Title
       "permalink" .RelPermalink
       "date" (.Date.Format "2006-01-02")
       "description" (.Description | default "")
+      "category" $catName
+      "color" $catColor
+      "minutes" .ReadingTime
       "categories" (.Params.categories | default slice)
       "tags" (.Params.tags | default slice)
       "content" (.Plain | truncate 1500)

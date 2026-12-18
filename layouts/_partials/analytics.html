@@ -1,6 +1,11 @@
-{{- /* 访问统计：由 config/_default/params.toml 的 [analytics] 驱动，默认关闭。
-       只会加载 provider 对应的那一项，三项互斥。 */ -}}
+{{- /* 访问统计：由 config/_default/params.toml 的 [analytics] 驱动。
+       只会加载 provider 对应的那一项，几种方案互斥。
+       - busuanzi：不蒜子（免账号），页脚显示访问次数 / 访客数，见 footer.html
+       - cloudflare / umami / google：需要各自的 token / ID */ -}}
 {{- with site.Params.analytics -}}
+{{- if eq .provider "busuanzi" }}
+    <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+{{- end }}
 {{- if and (eq .provider "cloudflare") .cloudflareToken }}
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ .cloudflareToken }}"}'></script>
 {{- end }}

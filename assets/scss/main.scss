@@ -974,6 +974,13 @@ button {
     text-decoration-thickness: 2px;
 }
 
+.footer-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+}
+
 /* ---------- 404 ---------- */
 .notfound {
     padding: 8px 0;

@@ -163,11 +163,16 @@ push 到 `main` 后 Actions 会自动构建部署，完成后访问 <https://vul
 
 ## 访问统计
 
-在 `config/_default/params.toml` 的 `[analytics]` 里三选一（`provider` 填对应名字并填该组字段）：
+当前启用的是 **不蒜子（busuanzi）**：免账号、免配置，`provider = "busuanzi"`。它会在 `<head>` 加载 `busuanzi.ibruce.info` 的统计脚本，页脚显示「访问 N 次 · 访客 N 人」（脚本加载失败时这两项自动隐藏，不影响页面）。
 
-- **Cloudflare Web Analytics**（推荐，免费无 Cookie）：`provider = "cloudflare"` + `cloudflareToken`；
+想换成别的方案：把 `config/_default/params.toml` 的 `[analytics] provider` 改掉并填对应字段即可（几种方案互斥）：
+
+- **不蒜子**：`provider = "busuanzi"`（当前）；
+- **Cloudflare Web Analytics**（免费无 Cookie，数据在 Cloudflare）：`provider = "cloudflare"` + `cloudflareToken`；
 - **Umami**：`provider = "umami"` + `umamiScript` + `umamiWebsiteId`；
 - **Google Analytics 4**：`provider = "google"` + `googleId`（国内访问可能不稳）。
+
+> 不蒜子属于第三方公共服务，只适合看个大概的访问量；想要更稳更准，建议以后换 Cloudflare Web Analytics。
 
 ## 自定义域名（以后想做再看）
 

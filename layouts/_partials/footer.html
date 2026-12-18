@@ -1,4 +1,10 @@
 <footer class="site-footer">
     <span>© {{ now.Format "2006" }} {{ site.Title }}</span>
-    <span>用 <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> 构建</span>
+    <span class="footer-meta">
+        {{- if eq site.Params.analytics.provider "busuanzi" }}
+        <span id="busuanzi_container_site_pv" style="display:none">访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+        <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+        {{- end }}
+        <span>用 <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> 构建</span>
+    </span>
 </footer>

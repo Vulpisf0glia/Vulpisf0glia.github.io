@@ -38,11 +38,12 @@ favicon = "img/favicon.png"
         strict           = 0
         loading          = "lazy"
 
-# ===== 访问统计（默认关闭）=====
-# provider 可选: "cloudflare" | "umami" | "google"
-# 只填对应那一组，其余留空即可；详细步骤见 README「访问统计」一节。
+# ===== 访问统计 =====
+# provider 可选: "busuanzi"（不蒜子，免账号，页脚显示访问次数/访客数）
+#               | "cloudflare" | "umami" | "google"（都需要对应账号/凭据）
+# 只填当前 provider 对应的字段，其余留空即可；详细说明见 README「访问统计」一节。
 [analytics]
-    provider = ""
+    provider = "busuanzi"
     # Cloudflare Web Analytics：控制台 → Analytics & Logs → Web Analytics 获取 token
     cloudflareToken = ""
     # Umami：脚本地址 + 站点 ID

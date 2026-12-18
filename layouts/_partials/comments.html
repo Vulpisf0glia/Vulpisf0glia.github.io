@@ -22,7 +22,7 @@
     <div id="giscus-container"></div>
     <script>
     (function () {
-        var cfg = {{ $cfg | jsonify }};
+        var cfg = {{ $cfg | jsonify | safeJS }};
         var root = document.documentElement;
         function currentTheme() {
             return root.dataset.theme === "dark" ? cfg.darkTheme : cfg.lightTheme;

@@ -152,14 +152,15 @@ push 到 `main` 后 Actions 会自动构建部署，完成后访问 <https://vul
 
 ## 评论系统（Giscus）
 
-默认关闭（`[comments] enabled = false`）。`repoID` 已经填好，只差 Discussions 分类的 `categoryID`。开启步骤：
+**已开启**，配置在 `config/_default/params.toml` 的 `[comments]`：
 
-1. 确认仓库为 Public；
-2. 仓库 **Settings → General → Features** 勾选 **Discussions**；
-3. 安装 Giscus App：<https://github.com/apps/giscus> → 选择 `Vulpisf0glia/Vulpisf0glia.github.io`；
-4. 在 Discussions 里新建分类 **`Comments`**（类型选 Open / 开放讨论）；
-5. 打开 <https://giscus.app/zh-CN>，仓库填 `Vulpisf0glia/Vulpisf0glia.github.io`，分类选 `Comments`，映射选 pathname，复制 `data-category-id`；
-6. 把 `config/_default/params.toml` 的 `[comments] enabled` 改为 `true`，`categoryID` 填上，提交推送即可。
+- `repo = "Vulpisf0glia/Vulpisf0glia.github.io"`，`repoID = "R_kgDOWUXT9Q"`
+- `category = "Announcements"`，`categoryID = "DIC_kwDOWUXT9c4DNirr"`（Discussions 默认分类；giscus 官方推荐公告型分类，新讨论只能由仓库维护者和 giscus 创建）
+- 映射方式 `pathname`（每篇文章对应一条 Discussion）；评论主题跟随页面深浅色切换
+
+前提条件（都已满足）：仓库为 Public、已开启 Discussions、已在 GitHub 上安装 Giscus App 并把本仓库授权给它。
+
+想换讨论分类的话：在 Discussions 里新建一个分类（例如 `Comments`，类型 Open），再改 `params.toml` 的 `category` 和 `categoryID`（可在 <https://giscus.app/zh-CN> 或 <https://giscus.app/api/discussions/categories?repo=Vulpisf0glia%2FVulpisf0glia.github.io> 查到 ID）；也可以重新部署时清掉浏览器缓存后查看效果。
 
 ## 访问统计
 

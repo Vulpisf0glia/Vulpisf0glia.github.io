@@ -17,20 +17,20 @@ favicon = "img/favicon.png"
     lastUpdated = "2006-01-02"
 
 # ===== 评论（Giscus）=====
-# repoID 已填好（仓库的 node ID）；还差 Discussions 分类的 categoryID。
-# 按 README「评论系统」一节拿到 categoryID 后填进来，再把 enabled 改为 true。
+# 已开启：仓库已开启 Discussions、已安装 Giscus App 并授权到本仓库。
+# 评论使用默认分类 Announcements（giscus 官方推荐公告型分类）；评论主题跟随页面深浅色切换。
 [comments]
-    enabled  = false
+    enabled  = true
     provider = "giscus"
 
     [comments.giscus]
         repo             = "Vulpisf0glia/Vulpisf0glia.github.io"
         repoID           = "R_kgDOWUXT9Q"
-        category         = "Comments"
-        categoryID       = ""
+        category         = "Announcements"
+        categoryID       = "DIC_kwDOWUXT9c4DNirr"
         mapping          = "pathname"
         lightTheme       = "light"
-        darkTheme        = "dark_dimmed"
+        darkTheme        = "dark"
         reactionsEnabled = 1
         emitMetadata     = 0
         inputPosition    = "top"

@@ -1,27 +1,68 @@
-{{- /* Giscus 评论：默认关闭；在 params.toml 的 [comments] 里启用并填好 repoID / categoryID。 */ -}}
+{{- /* Giscus 评论：在 params.toml 的 [comments] 里启用并填好 repoID / categoryID。
+       用 JS 动态创建 giscus 脚本，让评论主题跟随页面深浅色切换。 */ -}}
 {{- with site.Params.comments -}}
 {{- if .enabled -}}
+{{- with .giscus -}}
+{{- $cfg := dict
+    "repo" .repo
+    "repoID" .repoID
+    "category" .category
+    "categoryID" .categoryID
+    "mapping" .mapping
+    "strict" .strict
+    "reactionsEnabled" .reactionsEnabled
+    "emitMetadata" .emitMetadata
+    "inputPosition" .inputPosition
+    "lang" .lang
+    "loading" .loading
+    "lightTheme" .lightTheme
+    "darkTheme" .darkTheme -}}
 <section class="comments">
     <h2 class="comments-title">Comments</h2>
-    {{- with .giscus }}
     <div id="giscus-container"></div>
-    <script src="https://giscus.app/client.js"
-        data-repo="{{ .repo }}"
-        data-repo-id="{{ .repoID }}"
-        data-category="{{ .category }}"
-        data-category-id="{{ .categoryID }}"
-        data-mapping="{{ .mapping }}"
-        data-strict="{{ .strict }}"
-        data-reactions-enabled="{{ .reactionsEnabled }}"
-        data-emit-metadata="{{ .emitMetadata }}"
-        data-input-position="{{ .inputPosition }}"
-        data-theme="{{ .lightTheme }}"
-        data-lang="{{ .lang }}"
-        data-loading="{{ .loading }}"
-        crossorigin="anonymous"
-        async>
+    <script>
+    (function () {
+        var cfg = {{ $cfg | jsonify }};
+        var root = document.documentElement;
+        function currentTheme() {
+            return root.dataset.theme === "dark" ? cfg.darkTheme : cfg.lightTheme;
+        }
+        var lastTheme = currentTheme();
+
+        function applyTheme(force) {
+            var th = currentTheme();
+            if (!force && th === lastTheme) return;
+            lastTheme = th;
+            var frame = document.querySelector("iframe.giscus-frame");
+            if (!frame) return;
+            frame.contentWindow.postMessage({ giscus: { setConfig: { theme: th } } }, "https://giscus.app");
+        }
+
+        window.addEventListener("themechange", function () { applyTheme(true); });
+        window.addEventListener("message", function (e) {
+            if (e.origin === "https://giscus.app") applyTheme(false);
+        });
+
+        var s = document.createElement("script");
+        s.src = "https://giscus.app/client.js";
+        s.setAttribute("data-repo", cfg.repo);
+        s.setAttribute("data-repo-id", cfg.repoID);
+        s.setAttribute("data-category", cfg.category);
+        s.setAttribute("data-category-id", cfg.categoryID);
+        s.setAttribute("data-mapping", cfg.mapping);
+        s.setAttribute("data-strict", cfg.strict);
+        s.setAttribute("data-reactions-enabled", cfg.reactionsEnabled);
+        s.setAttribute("data-emit-metadata", cfg.emitMetadata);
+        s.setAttribute("data-input-position", cfg.inputPosition);
+        s.setAttribute("data-theme", currentTheme());
+        s.setAttribute("data-lang", cfg.lang);
+        s.setAttribute("data-loading", cfg.loading);
+        s.crossOrigin = "anonymous";
+        s.async = true;
+        document.getElementById("giscus-container").appendChild(s);
+    })();
     </script>
-    {{- end }}
 </section>
+{{- end -}}
 {{- end -}}
 {{- end -}}

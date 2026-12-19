@@ -2,7 +2,7 @@
 title: Markdown 写作速查
 description: 这份博客里最常用的 Markdown 语法，以及本站支持的几种增强：提示块、代码高亮、数学公式。
 slug: markdown-cheatsheet
-date: 2026-12-15 18:30:00+0800
+date: 2026-12-16 18:30:00+0800
 categories:
     - 技术笔记
 tags:
@@ -45,13 +45,13 @@ tags:
 用三个反引号包裹，语言名写在后面即可高亮：
 
 ````markdown
-```python
+​```python
 def hello(name: str) -> str:
     return f"Hello, {name}!"
 ```
 ````
 
-```python
+​```python
 def hello(name: str) -> str:
     return f"Hello, {name}!"
 ```

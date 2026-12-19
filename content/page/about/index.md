@@ -39,4 +39,4 @@ readingTime: false
 ## 联系方式
 
 - GitHub：[@Vulpisf0glia](https://github.com/Vulpisf0glia)
-- 邮箱: [暨南大学李晨昊](lichenhao@stu2024.jnu.edu.cn)
+- 邮箱:  lichenhao@stu2024.jnu.edu.cn

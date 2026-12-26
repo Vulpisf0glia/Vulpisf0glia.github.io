@@ -28,7 +28,8 @@ blog/
 │       ├── main.scss      # 全部样式：两套配色、布局、卡片、正文、响应式
 │       ├── _chroma.scss   # 代码高亮（浅色，自动生成）
 │       ├── _chroma-dark.scss  # 代码高亮（深色，自动生成）
-│       └── _noto-*.scss   # 中文衬线/黑体字体分片（自动生成）
+│       └── _noto.scss     # 中文字体子集的字形范围（自动生成）
+├── scripts/subset-fonts.mjs  # 按站点内容生成中文字体子集
 ├── layouts/               # 自定义模板
 │   ├── _default/          # baseof / single / list / terms
 │   ├── home.html          # 首页
@@ -148,7 +149,9 @@ push 到 `main` 后 Actions 会自动构建部署，完成后访问 <https://vul
 - **字体**（全部自托管，SIL OFL 1.1，不依赖 Google Fonts）：
   - 衬线：**Newsreader**（拉丁）+ **Noto Serif SC 思源宋体**（中文）—— 站名、标题、文章正文；
   - 等宽：**IBM Plex Mono**（拉丁）+ **Noto Sans SC 思源黑体**（中文）—— 导航、卡片元信息、列表、代码；
-  - 中文字体按 101 个 `unicode-range` 分片存放，浏览器只下载当前页面用到的字形分片；字体文件与许可证都在 `static/fonts/`，`_noto-*.scss` 与 `_chroma*.scss` 是自动生成的，不要手改。
+  - 每种中文字体分为两份。导航、标题和摘要等共用一份，正文其余字形按需加载。字体文件与许可证在 `static/fonts/`，`_noto.scss` 与 `_chroma*.scss` 由脚本生成。
+
+GitHub Actions 发布前会自动更新中文字体。仓库里已包含可供本地预览的子集，直接运行 `hugo server -D` 即可。新增文字中未收录的字会使用系统字体。要在本地更新子集，使用 Node.js 22 或更高版本，在仓库根目录运行 `npm ci`，再运行 `npm run fonts`。
 
 ## 评论系统（Giscus）
 

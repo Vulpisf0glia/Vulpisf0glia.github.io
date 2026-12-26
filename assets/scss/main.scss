@@ -10,8 +10,7 @@
    ============================================================ */
 
 /* 字体分片（自动生成）与代码高亮 */
-@import "noto-sans-sc";
-@import "noto-serif-sc";
+@import "noto";
 @import "chroma";
 @import "chroma-dark";
 
@@ -78,8 +77,8 @@
     --code-bg: #eae8e1;
     --hard: #111111;
 
-    --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --font-serif: "Newsreader", "Noto Serif SC", Georgia, "Times New Roman", "Songti SC", serif;
+    --font-mono: "IBM Plex Mono", "Noto Sans SC", "Microsoft YaHei", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-serif: "Newsreader", "Noto Serif SC", SimSun, Georgia, "Times New Roman", "Songti SC", serif;
 
     --side-w: 220px;
     --content-w: 660px;
@@ -590,6 +589,7 @@ button {
 
 .prose a {
     color: var(--ink);
+    overflow-wrap: anywhere;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;

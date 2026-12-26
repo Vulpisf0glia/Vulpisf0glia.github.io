@@ -33,20 +33,22 @@
     })();
 </script>
 
+{{- /* 站名与导航必用这两份字体，版本号与 subset-fonts.mjs 一致。 */ -}}
+{{- range slice "sans" "serif" }}
+{{- $font := printf "fonts/noto-%s-sc-shared.woff2" . -}}
+{{- $version := substr (sha256 (readFile (path.Join "static" $font))) 0 12 }}
+<link rel="preload" href="{{ $font | relURL }}?v={{ $version }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
+
+{{- /* 内联小型样式表，字体路径改为相对于站点根目录。 */ -}}
+{{- $style := resources.Get "scss/main.scss" | toCSS (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import")) | minify -}}
+<style>{{ replace $style.Content "../fonts/" ("fonts/" | relURL) | safeCSS }}</style>
+
 {{- /* 字体预加载：衬线标题/正文 + 等宽说明文字；头像也在首屏 */ -}}
 <link rel="preload" href="{{ "fonts/newsreader-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- with site.Params.avatar }}
 <link rel="preload" href="{{ . | relURL }}" as="image">
 {{- end }}
-
-{{- /* 数学公式（KaTeX）样式，仅在含公式的页面加载 */ -}}
-{{- if and .IsPage (or .Params.math (strings.Contains .RawContent "$")) }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-{{- end }}
-
-{{- /* 全站样式（scss/main.scss → 自动编译、压缩、指纹） */ -}}
-{{- $style := resources.Get "scss/main.scss" | toCSS (dict "transpiler" "dartsass" "silenceDeprecations" (slice "import")) | minify | fingerprint -}}
-<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 
 {{- partial "analytics.html" . -}}

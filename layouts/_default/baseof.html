@@ -1,8 +1,16 @@
-{{- $needsMath := and .IsPage (or .Params.math (strings.Contains .RawContent "$")) -}}
+{{- $needsMath := and .IsPage .Params.math -}}
+{{- if and .IsPage (not $needsMath) -}}
+    {{- /* 代码示例中的公式不会被 KaTeX 渲染。 */ -}}
+    {{- $prose := .Content | replaceRE `(?s)<pre\b[^>]*>.*?</pre>|<code\b[^>]*>.*?</code>` "" -}}
+    {{- $needsMath = or (strings.Contains $prose "$") (strings.Contains $prose `\(`) (strings.Contains $prose `\[`) -}}
+{{- end -}}
 <!DOCTYPE html>
 <html lang="{{ site.Language.Locale | default "zh-cn" }}">
 <head>
     {{- partial "head.html" . -}}
+    {{- if $needsMath }}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    {{- end }}
 </head>
 <body>
     <div class="layout">

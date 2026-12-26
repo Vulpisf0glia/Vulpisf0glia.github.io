@@ -61,6 +61,11 @@ jobs:
           echo "Dart Sass: $(sass --version)"
           echo "Hugo: $(hugo version)"
 
+      - name: Subset Chinese fonts
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run fonts
+
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production

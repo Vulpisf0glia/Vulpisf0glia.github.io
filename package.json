@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "fonts": "node scripts/subset-fonts.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/noto-sans-sc": "6.0.0",
+    "@fontsource-variable/noto-serif-sc": "6.0.0",
+    "subset-font": "2.10.0"
+  }
+}
